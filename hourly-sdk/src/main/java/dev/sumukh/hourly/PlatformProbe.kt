@@ -6,7 +6,7 @@ import android.app.usage.UsageStatsManager
 import android.content.Context
 import android.os.Build
 import android.os.PowerManager
-import dev.sumukh.hourly.core.Bucket
+import dev.sumukh.hourly.core.BucketMapping
 import dev.sumukh.hourly.core.PlatformState
 
 /** Reads only documented public APIs. Unknown values stay conservative. */
@@ -22,13 +22,7 @@ object PlatformProbe {
 
         // UsageStatsManager.getAppStandbyBucket() (API 28+). Values from AppStandbyManager.
         val bucketValue = if (Build.VERSION.SDK_INT >= 28) usage.appStandbyBucket else 10
-        val bucket = when {
-            bucketValue <= 10 -> Bucket.ACTIVE
-            bucketValue == 20 -> Bucket.WORKING_SET
-            bucketValue == 30 -> Bucket.FREQUENT
-            bucketValue == 40 -> Bucket.RARE
-            else -> Bucket.RESTRICTED
-        }
+        val bucket = BucketMapping.fromValue(bucketValue)
 
         val exactAllowed = if (Build.VERSION.SDK_INT >= 31) alarm.canScheduleExactAlarms() else true
         val last = store.lastCheckinAt
