@@ -16,6 +16,8 @@ import dev.sumukh.simplephone.core.Contact
 import dev.sumukh.simplephone.core.HealthEvent
 import dev.sumukh.simplephone.core.ProtectionState
 import dev.sumukh.simplephone.core.SentMessage
+import dev.sumukh.simplephone.core.SetupState
+import dev.sumukh.simplephone.core.SetupStep
 import dev.sumukh.simplephone.core.SosPhase
 import dev.sumukh.simplephone.core.SosSession
 import kotlinx.coroutines.CoroutineScope
@@ -72,6 +74,7 @@ class LocalStoreTest {
             assertEquals(emptyList<HealthEvent>(), store.healthEvents.first())
             assertEquals(emptyList<SentMessage>(), store.sentMessages.first())
             assertEquals(null, store.sosSession.first())
+            assertEquals(null, store.setupState.first())
         }
 
     @Test
@@ -166,6 +169,16 @@ class LocalStoreTest {
             assertEquals(session, store.sosSession.first())
             store.setSosSession(null)
             assertEquals(null, store.sosSession.first())
+        }
+
+    @Test
+    fun setupStateRoundTripAndClear() =
+        runBlocking {
+            val state = SetupState(step = SetupStep.PIN, completedSteps = setOf(SetupStep.WELCOME, SetupStep.LANGUAGE))
+            store.setSetupState(state)
+            assertEquals(state, store.setupState.first())
+            store.setSetupState(null)
+            assertEquals(null, store.setupState.first())
         }
 
     @Test

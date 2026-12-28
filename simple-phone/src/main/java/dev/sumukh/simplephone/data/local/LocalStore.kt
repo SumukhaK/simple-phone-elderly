@@ -10,6 +10,7 @@ import dev.sumukh.simplephone.core.CheckInRecord
 import dev.sumukh.simplephone.core.Contact
 import dev.sumukh.simplephone.core.HealthEvent
 import dev.sumukh.simplephone.core.SentMessage
+import dev.sumukh.simplephone.core.SetupState
 import dev.sumukh.simplephone.core.SosSession
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.map
@@ -35,6 +36,8 @@ class LocalStore(
     val sentMessages: Flow<List<SentMessage>> = dataStore.data.map { decode(it[KEY_SENT_MESSAGES]) }
 
     val sosSession: Flow<SosSession?> = dataStore.data.map { prefs -> decodeSingle(prefs[KEY_SOS_SESSION]) }
+
+    val setupState: Flow<SetupState?> = dataStore.data.map { prefs -> decodeSingle(prefs[KEY_SETUP_STATE]) }
 
     suspend fun updateContacts(transform: (List<Contact>) -> List<Contact>) {
         dataStore.edit { prefs ->
@@ -82,6 +85,16 @@ class LocalStore(
         }
     }
 
+    suspend fun setSetupState(state: SetupState?) {
+        dataStore.edit { prefs ->
+            if (state == null) {
+                prefs.remove(KEY_SETUP_STATE)
+            } else {
+                prefs[KEY_SETUP_STATE] = json.encodeToString(state)
+            }
+        }
+    }
+
     private inline fun <reified T> decode(raw: String?): List<T> =
         if (raw.isNullOrBlank()) {
             emptyList()
@@ -104,5 +117,6 @@ class LocalStore(
         private val KEY_HEALTH_EVENTS = stringPreferencesKey("healthEvents")
         private val KEY_SENT_MESSAGES = stringPreferencesKey("sentMessages")
         private val KEY_SOS_SESSION = stringPreferencesKey("sosSession")
+        private val KEY_SETUP_STATE = stringPreferencesKey("setupState")
     }
 }
