@@ -25,6 +25,17 @@ object SetupValidator {
     private val EMERGENCY_NUMBER_PATTERN = Regex("^\\+?[0-9]+$")
     private val LANGUAGE_TAG_PATTERN = Regex("^[A-Za-z]{2,3}(-[A-Za-z0-9]{2,8})*$")
 
+    fun validateContact(contact: Contact): ValidationResult {
+        val errors =
+            buildList {
+                if (contact.name.isBlank()) {
+                    add("Contact name must not be empty")
+                }
+                addAll(validatePhoneNumber(contact.phoneNumber))
+            }
+        return toResult(errors)
+    }
+
     fun validateContacts(contacts: List<Contact>): ValidationResult {
         val errors =
             buildList {
@@ -34,10 +45,8 @@ object SetupValidator {
                 if (contacts.size > MAX_FAVOURITES) {
                     add("At most $MAX_FAVOURITES favourite contacts are allowed")
                 }
-                if (contacts.any { it.phoneNumber.isBlank() }) {
-                    add("Contact phone numbers must not be empty")
-                } else if (contacts.any { !isValidPhone(it.phoneNumber) }) {
-                    add("Contact phone numbers must contain at least 3 digits and only digits, +, -, spaces or parentheses")
+                contacts.forEach { contact ->
+                    addAll(validatePhoneNumber(contact.phoneNumber))
                 }
             }
         return toResult(errors)
@@ -110,6 +119,14 @@ object SetupValidator {
             ValidationResult.invalid("Language tag must be a valid BCP-47 tag such as en or kn-IN")
         }
     }
+
+    private fun validatePhoneNumber(number: String): List<String> =
+        when {
+            number.isBlank() -> listOf("Contact phone numbers must not be empty")
+            !isValidPhone(number) ->
+                listOf("Contact phone numbers must contain at least 3 digits and only digits, +, -, spaces or parentheses")
+            else -> emptyList()
+        }
 
     private fun isValidPhone(number: String): Boolean {
         val trimmed = number.trim()

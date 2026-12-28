@@ -7,7 +7,9 @@ import android.content.Intent
 import android.content.pm.PackageManager
 import android.net.Uri
 import dev.sumukh.simplephone.core.CallGateway
+import dev.sumukh.simplephone.core.CallMode
 import dev.sumukh.simplephone.core.PlatformActionResult
+import dev.sumukh.simplephone.core.PlatformFallbackPolicy
 import dev.sumukh.simplephone.core.PlatformIntentFactory
 
 /** Places a call with ACTION_CALL when permitted, otherwise opens ACTION_DIAL. */
@@ -17,6 +19,8 @@ class AndroidCallGateway(
         context.checkSelfPermission(Manifest.permission.CALL_PHONE) == PackageManager.PERMISSION_GRANTED
     },
 ) : CallGateway {
+    override fun callMode(): CallMode = PlatformFallbackPolicy.callMode(hasCallPermission())
+
     override fun call(phoneNumber: String): PlatformActionResult {
         val spec = PlatformIntentFactory.call(phoneNumber, hasCallPermission())
         val intent =
