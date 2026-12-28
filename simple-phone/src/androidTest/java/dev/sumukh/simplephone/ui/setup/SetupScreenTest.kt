@@ -6,6 +6,7 @@ import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.unit.Density
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import dev.sumukh.simplephone.core.ProtectionState
@@ -94,8 +95,8 @@ class SetupScreenTest {
                 SetupScreen(uiState = state(step = SetupStep.VERIFY, health = health), onIntent = {}, onDone = {})
             }
         }
-        composeRule.onNodeWithText("I understand protection is degraded").assertIsDisplayed()
-        composeRule.onNodeWithText("Finish setup").assertIsDisplayed()
+        composeRule.onNodeWithText("I understand protection is degraded").performScrollTo().assertIsDisplayed()
+        composeRule.onNodeWithText("Finish setup").performScrollTo().assertIsDisplayed()
     }
 
     @Test
