@@ -17,6 +17,8 @@ val manager = HourlyManager.get(context)
 | `stop()` | `Unit` | Stop the foreground service and all wake sources |
 | `wakeNow(source: String = "manual")` | `Unit` | Run one wake step now |
 | `checkInNow(source: String = "manual")` | `Boolean` | Force a check-in now regardless of the duty gate; true when the observer accepted it |
+| `addHealthListener(listener: HealthListener)` | `Unit` | Register a listener for health and check-in changes |
+| `removeHealthListener(listener: HealthListener)` | `Unit` | Remove a previously registered health listener |
 | `health()` | `Health` | Current reported health: PROTECTED, DEGRADED, UNKNOWN, UNSUPPORTED |
 | `reasons()` | `List<String>` | Reasons for the current health. Empty when PROTECTED |
 | `isForegroundServiceRunning()` | `Boolean` | True when the dataSync FGS is running |
@@ -41,6 +43,16 @@ val manager = HourlyManager.get(context)
   assess, plan, apply layers, report status, check in if due. Never throws.
 - `forceCheckIn(context: Context, source: String): Boolean` — force a check-in
   now regardless of the duty gate, updating `lastCheckinAt` on success. Never throws.
+
+### `fun interface HealthListener`
+
+- `onHealthChanged(health: Health, reasons: List<String>, lastCheckinAt: Long, fgsRunning: Boolean)`
+  — called after status reporting and after a successful check-in. Listener exceptions are caught.
+
+### `object HealthListeners`
+
+- `add(listener)`, `remove(listener)`, `clear()` — thread-safe registry.
+- `notifyChanged(health, reasons, lastCheckinAt, fgsRunning)` — notify all listeners.
 
 ### `object CheckInPolicy` (`dev.sumukh.hourly.core`)
 

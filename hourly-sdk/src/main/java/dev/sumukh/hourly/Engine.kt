@@ -45,6 +45,9 @@ object Engine {
             store.ensureInitialized()
             if (ObserverClient.checkin(store.installId, source)) {
                 store.lastCheckinAt = System.currentTimeMillis()
+                val state = PlatformProbe.read(app, false, HourlyService.isRunning)
+                val assessment = Strategy.assess(state, AppConfig.duty)
+                notifyHealth(store, assessment.health, assessment.reasons)
                 true
             } else {
                 false
@@ -68,10 +71,12 @@ object Engine {
         if (!VersionRules.isSupportedApi(state.apiLevel)) {
             if (state.apiLevel < 34) {
                 reportStatus(store, Health.UNSUPPORTED.name, assessment.reasons)
+                notifyHealth(store, Health.UNSUPPORTED, assessment.reasons)
                 notifyUnsupported(app)
                 stopEverything(app, store)
             } else {
                 reportStatus(store, assessment.status, assessment.reasons)
+                notifyHealth(store, assessment.health, assessment.reasons)
             }
             return
         }
@@ -85,6 +90,7 @@ object Engine {
         val statusValue = assessment.status + "|" + assessment.reasons.joinToString("; ")
         val statusChanged = store.lastStatus?.isNotEmpty() == true && store.lastStatus != statusValue
         reportStatus(store, assessment.status, assessment.reasons)
+        notifyHealth(store, assessment.health, assessment.reasons)
 
         val now = System.currentTimeMillis()
         val last = store.lastCheckinAt
@@ -94,6 +100,7 @@ object Engine {
         if (due) {
             if (ObserverClient.checkin(store.installId, source)) {
                 store.lastCheckinAt = System.currentTimeMillis()
+                notifyHealth(store, assessment.health, assessment.reasons)
             }
         }
     }
@@ -131,6 +138,15 @@ object Engine {
         if (store.lastStatus != value) {
             if (ObserverClient.status(state, reasons)) store.lastStatus = value
         }
+    }
+
+    private fun notifyHealth(store: StateStore, health: Health, reasons: List<String>) {
+        HealthListeners.notifyChanged(
+            health = health,
+            reasons = reasons,
+            lastCheckinAt = store.lastCheckinAt,
+            fgsRunning = HourlyService.isRunning,
+        )
     }
 
     private fun startFgs(app: Context) {
