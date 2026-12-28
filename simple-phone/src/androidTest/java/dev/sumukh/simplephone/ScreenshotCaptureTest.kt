@@ -1,6 +1,9 @@
 package dev.sumukh.simplephone
 
+import android.content.ContentValues
 import android.graphics.Bitmap
+import android.os.Environment
+import android.provider.MediaStore
 import android.util.Log
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.test.ext.junit.runners.AndroidJUnit4
@@ -136,7 +139,31 @@ class ScreenshotCaptureTest {
                 }
             assertTrue("Screenshot $name was not written to ${file.absolutePath}", written && file.length() > 0L)
         }
-        Log.i("ScreenshotCapture", "Saved $name to ${dirs.joinToString { it.absolutePath }}")
+        saveToMediaStore(name, bitmap)
+        Log.i("ScreenshotCapture", "Saved $name to ${dirs.joinToString { it.absolutePath }} and MediaStore")
+    }
+
+    private fun saveToMediaStore(
+        name: String,
+        bitmap: Bitmap,
+    ) {
+        val context = InstrumentationRegistry.getInstrumentation().targetContext
+        val values =
+            ContentValues().apply {
+                put(MediaStore.Images.Media.DISPLAY_NAME, "$name.png")
+                put(MediaStore.Images.Media.MIME_TYPE, "image/png")
+                put(MediaStore.Images.Media.RELATIVE_PATH, "${Environment.DIRECTORY_PICTURES}/SimplePhone")
+                put(MediaStore.Images.Media.IS_PENDING, 1)
+            }
+        val uri =
+            context.contentResolver.insert(MediaStore.Images.Media.EXTERNAL_CONTENT_URI, values)
+                ?: error("Could not create MediaStore entry for $name")
+        context.contentResolver.openOutputStream(uri)?.use { out ->
+            bitmap.compress(Bitmap.CompressFormat.PNG, 100, out)
+        } ?: error("Could not open MediaStore output stream for $name")
+        values.clear()
+        values.put(MediaStore.Images.Media.IS_PENDING, 0)
+        context.contentResolver.update(uri, values, null, null)
     }
 
     private fun screenshotDirs(): List<File> {
