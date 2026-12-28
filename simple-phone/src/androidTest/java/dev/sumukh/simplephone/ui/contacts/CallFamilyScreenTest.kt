@@ -1,5 +1,8 @@
 package dev.sumukh.simplephone.ui.contacts
 
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.test.assertHeightIsAtLeast
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.junit4.createComposeRule
@@ -59,7 +62,7 @@ class CallFamilyScreenTest {
                 CallFamilyScreen(uiState = state(useDialerFallback = true), onIntent = {}, onBack = {})
             }
         }
-        composeRule.onNodeWithText("Open dialer").assertIsDisplayed()
+        composeRule.onAllNodesWithText("Open dialer")[0].assertIsDisplayed()
     }
 
     @Test
@@ -88,11 +91,17 @@ class CallFamilyScreenTest {
     @Test
     fun removeRequiresConfirmation() {
         val intents = mutableListOf<ContactsIntent>()
+        var uiState by mutableStateOf(state())
         composeRule.setContent {
             SimplePhoneTheme {
                 CallFamilyScreen(
-                    uiState = state(),
-                    onIntent = { intents.add(it) },
+                    uiState = uiState,
+                    onIntent = { intent ->
+                        intents.add(intent)
+                        if (intent is ContactsIntent.RequestRemove) {
+                            uiState = uiState.copy(pendingRemoval = intent.contact)
+                        }
+                    },
                     onBack = {},
                     caregiverMode = true,
                 )
@@ -121,7 +130,7 @@ class CallFamilyScreenTest {
         composeRule.onNodeWithText("Add contact").performClick()
         composeRule.onNodeWithTag("contact_name_field").performTextInput("Dr. Rao")
         composeRule.onNodeWithTag("contact_phone_field").performTextInput("+918000000003")
-        composeRule.onAllNodesWithText("Add contact")[1].performClick()
+        composeRule.onNodeWithTag("add_contact_confirm").performClick()
         val added = (intents.single() as ContactsIntent.Add).contact
         assertEquals("Dr. Rao", added.name)
         assertEquals("+918000000003", added.phoneNumber)

@@ -233,7 +233,10 @@ private fun AddContactDialog(
                         ),
                     )
                 },
-                modifier = Modifier.heightIn(min = SimplePhoneDimens.secondaryButtonHeight),
+                modifier =
+                    Modifier
+                        .heightIn(min = SimplePhoneDimens.secondaryButtonHeight)
+                        .testTag("add_contact_confirm"),
             ) {
                 Text(text = stringResource(R.string.add_contact))
             }
