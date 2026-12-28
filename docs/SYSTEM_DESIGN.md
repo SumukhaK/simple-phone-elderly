@@ -1064,6 +1064,7 @@ jobs:
 | ADR-008 | Use platform `LocationManager`, not Play Services | Works on AOSP/ATD API 37; no Google Play Services dependency |
 | ADR-009 | Soft lock, not kiosk | Device-owner mode is forbidden by the problem statement; be honest |
 | ADR-010 | No third-party analytics/crash SDKs in MVP | Privacy; local health/alert logs and optional export |
+| ADR-011 | Use DataStore Preferences + `kotlinx.serialization` JSON instead of Room for MVP persistence | KSP 2.3.16 targets Kotlin 2.3.20 and no KSP release matches Kotlin 2.4.21; DataStore + JSON keeps the build reproducible and the domain behind repository interfaces so Room can be added later |
 
 ## Appendix B: Glossary
 
