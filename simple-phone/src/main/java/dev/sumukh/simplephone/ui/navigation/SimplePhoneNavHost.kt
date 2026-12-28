@@ -19,15 +19,22 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import androidx.lifecycle.viewmodel.compose.viewModel
 import dev.sumukh.simplephone.R
+import dev.sumukh.simplephone.di.AppContainer
+import dev.sumukh.simplephone.ui.health.HealthDetailsScreen
 import dev.sumukh.simplephone.ui.home.HomeScreen
+import dev.sumukh.simplephone.ui.home.HomeViewModel
 import dev.sumukh.simplephone.ui.theme.SimplePhoneDimens
 
 @Composable
-fun SimplePhoneNavHost() {
+fun SimplePhoneNavHost(container: AppContainer) {
     var navigator by remember { mutableStateOf(FlatNavigator()) }
     val context = LocalContext.current
     val pressHomeMessage = stringResource(R.string.press_home)
+    val homeViewModel: HomeViewModel = viewModel(factory = HomeViewModel.factory(container))
+    val homeState by homeViewModel.uiState.collectAsStateWithLifecycle()
     BackHandler {
         val next = navigator.back()
         if (next != null) {
@@ -39,7 +46,15 @@ fun SimplePhoneNavHost() {
     when (val current = navigator.current) {
         Screen.Home ->
             HomeScreen(
+                uiState = homeState,
+                onIntent = homeViewModel::onIntent,
                 onNavigate = { screen -> navigator = navigator.navigateTo(screen) },
+            )
+        Screen.HealthDetails ->
+            HealthDetailsScreen(
+                uiState = homeState,
+                onIntent = homeViewModel::onIntent,
+                onBack = { navigator.back()?.let { navigator = it } },
             )
         else ->
             PlaceholderScreen(

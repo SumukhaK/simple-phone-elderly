@@ -20,4 +20,18 @@
     <string name="screen_caregiver_alerts">ಎಚ್ಚರಿಕೆಗಳು</string>
     <string name="screen_caregiver_test_sos">ಪರೀಕ್ಷಾ SOS</string>
     <string name="screen_stop_check_in">ಚೆಕ್-ಇನ್ ನಿಲ್ಲಿಸಿ</string>
+    <string name="status_view_details">ವಿವರಗಳನ್ನು ನೋಡಿ</string>
+    <string name="status_fix">ಸರಿಪಡಿಸಿ</string>
+    <string name="status_check_again">ಮತ್ತೆ ಪರೀಕ್ಷಿಸಿ</string>
+    <string name="status_learn_more">ಇನ್ನಷ್ಟು ತಿಳಿಯಿರಿ</string>
+    <string name="last_check_in">ಕೊನೆಯ ಚೆಕ್-ಇನ್: %1$s</string>
+    <string name="next_expected">ಮುಂದಿನ ನಿರೀಕ್ಷೆ: %1$s</string>
+    <string name="what_is_wrong">ಏನು ತಪ್ಪಾಗಿದೆ:</string>
+    <string name="hint_call_family">ನಿಮ್ಮ ಮೆಚ್ಚಿನ ಸಂಪರ್ಕಗಳನ್ನು ತೆರೆಯುತ್ತದೆ.</string>
+    <string name="hint_messages">ನಿಮ್ಮ ಸಂದೇಶಗಳನ್ನು ತೆರೆಯುತ್ತದೆ.</string>
+    <string name="hint_emergency">ದೃಢೀಕರಿಸಿದ ನಂತರ ತುರ್ತು ಸಂಖ್ಯೆಗೆ ಕರೆ ಮಾಡುತ್ತದೆ.</string>
+    <string name="hint_sos">ಸಹಾಯಕ್ಕಾಗಿ ಕರೆ ಮಾಡಲು 5 ಸೆಕೆಂಡುಗಳ ಎಣಿಕೆ ಪ್ರಾರಂಭಿಸುತ್ತದೆ.</string>
+    <string name="hint_check_in">ನೀವು ಚೆನ್ನಾಗಿದ್ದೀರಿ ಎಂದು ಕುಟುಂಬಕ್ಕೆ ತಿಳಿಸುತ್ತದೆ.</string>
+    <string name="hint_apps">ನಿಮ್ಮ ಅನುಮತಿಸಿದ ಅಪ್ಲಿಕೇಶನ್‌ಗಳನ್ನು ತೆರೆಯುತ್ತದೆ.</string>
+    <string name="hint_caregiver">ನಿಮ್ಮ PIN ನಂತರ ಆರೈಕೆದಾರರ ಸೆಟ್ಟಿಂಗ್‌ಗಳನ್ನು ತೆರೆಯುತ್ತದೆ.</string>
 </resources>
