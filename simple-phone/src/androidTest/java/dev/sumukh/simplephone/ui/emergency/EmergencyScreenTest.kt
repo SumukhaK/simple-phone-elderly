@@ -74,7 +74,7 @@ class EmergencyScreenTest {
         }
         composeRule.onNodeWithText("Call emergency number?").assertIsDisplayed()
         composeRule.onNodeWithText("This will call the emergency services. Number: 112").assertIsDisplayed()
-        composeRule.onNodeWithText("Call 112").assertIsDisplayed()
+        composeRule.onAllNodesWithText("Call 112")[1].assertIsDisplayed()
         composeRule.onNodeWithText("Cancel").assertIsDisplayed()
     }
 
