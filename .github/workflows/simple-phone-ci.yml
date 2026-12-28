@@ -181,7 +181,15 @@ jobs:
           emulator-options: >-
             -no-window -gpu swiftshader_indirect -no-snapshot -no-audio
             -no-boot-anim -camera-back none -camera-front none -memory 3072
-          script: ./gradlew :simple-phone:connectedDebugAndroidTest --no-daemon --console=plain
+          script: |
+            ./gradlew :simple-phone:connectedDebugAndroidTest --no-daemon --console=plain
+            mkdir -p simple-phone/build/outputs/screenshots
+            adb pull /sdcard/Android/media/dev.sumukh.simplephone/additional_test_output/. simple-phone/build/outputs/screenshots/ || true
+            ls -la simple-phone/build/outputs/screenshots
+            test -f simple-phone/build/outputs/screenshots/01-home-screen.png
+            test -f simple-phone/build/outputs/screenshots/02-call-family.png
+            test -f simple-phone/build/outputs/screenshots/03-sos-countdown.png
+            test -f simple-phone/build/outputs/screenshots/04-caregiver-dashboard.png
 
       - name: Upload instrumented reports
         if: always() && steps.app.outputs.exists == 'true'
@@ -196,5 +204,7 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: screenshots-api${{ matrix.api }}
-          path: simple-phone/build/outputs/androidTest-results/**
+          path: |
+            simple-phone/build/outputs/screenshots/**
+            simple-phone/build/outputs/androidTest-results/**
           if-no-files-found: ignore
