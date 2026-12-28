@@ -1,0 +1,93 @@
+package dev.sumukh.simplephone.ui.navigation
+
+import android.widget.Toast
+import androidx.activity.compose.BackHandler
+import androidx.annotation.StringRes
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.padding
+import androidx.compose.material3.Button
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
+import dev.sumukh.simplephone.R
+import dev.sumukh.simplephone.ui.home.HomeScreen
+import dev.sumukh.simplephone.ui.theme.SimplePhoneDimens
+
+@Composable
+fun SimplePhoneNavHost() {
+    var navigator by remember { mutableStateOf(FlatNavigator()) }
+    val context = LocalContext.current
+    val pressHomeMessage = stringResource(R.string.press_home)
+    BackHandler {
+        val next = navigator.back()
+        if (next != null) {
+            navigator = next
+        } else {
+            Toast.makeText(context, pressHomeMessage, Toast.LENGTH_SHORT).show()
+        }
+    }
+    when (val current = navigator.current) {
+        Screen.Home ->
+            HomeScreen(
+                onNavigate = { screen -> navigator = navigator.navigateTo(screen) },
+            )
+        else ->
+            PlaceholderScreen(
+                titleRes = current.titleRes(),
+                onBack = { navigator.back()?.let { navigator = it } },
+            )
+    }
+}
+
+@StringRes
+private fun Screen.titleRes(): Int = screenTitles.getValue(this)
+
+private val screenTitles: Map<Screen, Int> =
+    mapOf(
+        Screen.Home to R.string.home_placeholder,
+        Screen.CallFamily to R.string.screen_call_family,
+        Screen.Messages to R.string.screen_messages,
+        Screen.Emergency to R.string.screen_emergency,
+        Screen.Sos to R.string.screen_sos,
+        Screen.CheckIn to R.string.screen_check_in,
+        Screen.Apps to R.string.screen_apps,
+        Screen.Caregiver to R.string.screen_caregiver,
+        Screen.HealthDetails to R.string.screen_health_details,
+        Screen.Setup to R.string.screen_setup,
+        Screen.CaregiverPermissions to R.string.screen_caregiver_permissions,
+        Screen.CaregiverContacts to R.string.screen_caregiver_contacts,
+        Screen.CaregiverApps to R.string.screen_caregiver_apps,
+        Screen.CaregiverAlerts to R.string.screen_caregiver_alerts,
+        Screen.CaregiverTestSos to R.string.screen_caregiver_test_sos,
+        Screen.StopCheckIn to R.string.screen_stop_check_in,
+    )
+
+@Composable
+private fun PlaceholderScreen(
+    @StringRes titleRes: Int,
+    onBack: () -> Unit,
+) {
+    Column(
+        modifier = Modifier.fillMaxSize().padding(SimplePhoneDimens.screenMargin),
+        verticalArrangement = Arrangement.Center,
+        horizontalAlignment = Alignment.CenterHorizontally,
+    ) {
+        Text(
+            text = stringResource(titleRes),
+            style = MaterialTheme.typography.headlineLarge,
+        )
+        Button(onClick = onBack) {
+            Text(text = stringResource(R.string.back))
+        }
+    }
+}

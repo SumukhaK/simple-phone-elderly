@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">ಸಿಂಪಲ್ ಫೋನ್</string>
+    <string name="home_placeholder">ಮುಖಪುಟ</string>
+    <string name="caregiver">ಆರೈಕೆದಾರ</string>
+    <string name="back">ಹಿಂದೆ</string>
+    <string name="press_home">ಮುಖಪುಟ ಒತ್ತಿರಿ</string>
+    <string name="screen_call_family">ಕುಟುಂಬಕ್ಕೆ ಕರೆ</string>
+    <string name="screen_messages">ಸಂದೇಶಗಳು</string>
+    <string name="screen_emergency">ತುರ್ತು</string>
+    <string name="screen_sos">SOS</string>
+    <string name="screen_check_in">ನಾನು ಚೆನ್ನಾಗಿದ್ದೇನೆ</string>
+    <string name="screen_apps">ಅಪ್ಲಿಕೇಶನ್‌ಗಳು</string>
+    <string name="screen_caregiver">ಆರೈಕೆದಾರ</string>
+    <string name="screen_health_details">ಆರೋಗ್ಯ ವಿವರಗಳು</string>
+    <string name="screen_setup">ಸೆಟಪ್</string>
+    <string name="screen_caregiver_permissions">ಅನುಮತಿಗಳು</string>
+    <string name="screen_caregiver_contacts">ಸಂಪರ್ಕಗಳು</string>
+    <string name="screen_caregiver_apps">ಅನುಮತಿಸಿದ ಅಪ್ಲಿಕೇಶನ್‌ಗಳು</string>
+    <string name="screen_caregiver_alerts">ಎಚ್ಚರಿಕೆಗಳು</string>
+    <string name="screen_caregiver_test_sos">ಪರೀಕ್ಷಾ SOS</string>
+    <string name="screen_stop_check_in">ಚೆಕ್-ಇನ್ ನಿಲ್ಲಿಸಿ</string>
+</resources>

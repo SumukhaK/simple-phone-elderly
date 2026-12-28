@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Simple Phone</string>
+    <string name="home_placeholder">Home</string>
+    <string name="caregiver">Caregiver</string>
+    <string name="back">Back</string>
+    <string name="press_home">Press home</string>
+    <string name="screen_call_family">Call Family</string>
+    <string name="screen_messages">Messages</string>
+    <string name="screen_emergency">Emergency</string>
+    <string name="screen_sos">SOS</string>
+    <string name="screen_check_in">I\'m OK</string>
+    <string name="screen_apps">Apps</string>
+    <string name="screen_caregiver">Caregiver</string>
+    <string name="screen_health_details">Health details</string>
+    <string name="screen_setup">Setup</string>
+    <string name="screen_caregiver_permissions">Permissions</string>
+    <string name="screen_caregiver_contacts">Contacts</string>
+    <string name="screen_caregiver_apps">Allowed apps</string>
+    <string name="screen_caregiver_alerts">Alerts</string>
+    <string name="screen_caregiver_test_sos">Test SOS</string>
+    <string name="screen_stop_check_in">Stop check-in</string>
+</resources>
