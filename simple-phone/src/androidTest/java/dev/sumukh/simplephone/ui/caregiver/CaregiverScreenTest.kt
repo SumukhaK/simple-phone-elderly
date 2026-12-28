@@ -118,9 +118,9 @@ class CaregiverScreenTest {
         }
         composeRule.onNodeWithText("1. Exact alarms are off; inexact fallback only.").assertIsDisplayed()
         composeRule.onNodeWithText("Foreground service: running").assertIsDisplayed()
-        composeRule.onNodeWithText("Permissions").assertIsDisplayed()
-        composeRule.onNodeWithText("Notifications").assertIsDisplayed()
-        composeRule.onNodeWithText("Exact alarms").assertIsDisplayed()
+        composeRule.onNodeWithText("Permissions").performScrollTo().assertIsDisplayed()
+        composeRule.onNodeWithText("Notifications").performScrollTo().assertIsDisplayed()
+        composeRule.onNodeWithText("Exact alarms").performScrollTo().assertIsDisplayed()
     }
 
     @Test
