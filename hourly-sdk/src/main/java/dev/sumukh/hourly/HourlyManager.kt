@@ -35,6 +35,9 @@ class HourlyManager private constructor(context: Context) {
         Engine.wake(app, source)
     }
 
+    /** Force a check-in now regardless of the duty gate. Returns true when the observer accepted it. */
+    fun checkInNow(source: String = "manual"): Boolean = Engine.forceCheckIn(app, source)
+
     /** Current reported health: PROTECTED, DEGRADED, UNKNOWN or UNSUPPORTED. */
     fun health(): Health {
         val state = PlatformProbe.read(app, false, HourlyService.isRunning)
