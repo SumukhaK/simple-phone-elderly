@@ -23,6 +23,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.liveRegion
@@ -83,7 +84,8 @@ private fun CheckInPrompt(onCheckIn: () -> Unit) {
         modifier =
             Modifier
                 .fillMaxWidth()
-                .heightIn(min = SimplePhoneDimens.primaryActionHeight),
+                .heightIn(min = SimplePhoneDimens.primaryActionHeight)
+                .testTag("check_in_button"),
         colors = ButtonDefaults.buttonColors(containerColor = SimplePhoneColors.checkIn, contentColor = Color.White),
     ) {
         Text(text = stringResource(R.string.screen_check_in), style = MaterialTheme.typography.headlineLarge)

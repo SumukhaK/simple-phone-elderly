@@ -3,6 +3,7 @@ package dev.sumukh.simplephone.ui.checkin
 import androidx.compose.ui.test.assertHeightIsAtLeast
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.junit4.createComposeRule
+import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.unit.dp
@@ -42,7 +43,7 @@ class CheckInScreenTest {
             }
         }
         composeRule.onNodeWithText("Tells your family you are okay.").assertIsDisplayed()
-        composeRule.onNodeWithText("I'm OK").assertIsDisplayed()
+        composeRule.onNodeWithTag("check_in_button").assertIsDisplayed()
     }
 
     @Test
@@ -52,7 +53,7 @@ class CheckInScreenTest {
                 CheckInScreen(uiState = CheckInUiState(), onIntent = {}, onBack = {})
             }
         }
-        composeRule.onNodeWithText("I'm OK").assertHeightIsAtLeast(72.dp)
+        composeRule.onNodeWithTag("check_in_button").assertHeightIsAtLeast(72.dp)
     }
 
     @Test
@@ -63,7 +64,7 @@ class CheckInScreenTest {
                 CheckInScreen(uiState = CheckInUiState(), onIntent = { intents.add(it) }, onBack = {})
             }
         }
-        composeRule.onNodeWithText("I'm OK").performClick()
+        composeRule.onNodeWithTag("check_in_button").performClick()
         assertEquals(CheckInIntent.CheckIn, intents.single())
     }
 
