@@ -100,4 +100,12 @@
     <string name="checking_in">ಚೆಕ್-ಇನ್ ಆಗುತ್ತಿದೆ...</string>
     <string name="checked_in_title">✓ ಚೆಕ್-ಇನ್ ಆಗಿದೆ</string>
     <string name="checked_in_at">ನೀವು %1$s ಕ್ಕೆ ಚೆಕ್-ಇನ್ ಆಗಿದ್ದೀರಿ.</string>
+    <string name="open_app_semantics">%1$s ತೆರೆಯಿರಿ</string>
+    <string name="remove_app">ತೆಗೆದುಹಾಕಿ</string>
+    <string name="remove_app_title">%1$s ತೆಗೆದುಹಾಕಬೇಕೇ?</string>
+    <string name="remove_app_body">ಈ ಅಪ್ಲಿಕೇಶನ್ ಅನುಮೋದಿತ ಪಟ್ಟಿಯಿಂದ ತೆಗೆದುಹಾಕಲಾಗುತ್ತದೆ.</string>
+    <string name="add_apps_title">ಅಪ್ಲಿಕೇಶನ್‌ಗಳನ್ನು ಸೇರಿಸಿ</string>
+    <string name="max_apps_reached">ಗರಿಷ್ಠ 6 ಅಪ್ಲಿಕೇಶನ್‌ಗಳನ್ನು ಸೇರಿಸಬಹುದು.</string>
+    <string name="add_app">ಸೇರಿಸಿ</string>
+    <string name="no_apps">ಇನ್ನೂ ಅಪ್ಲಿಕೇಶನ್‌ಗಳಿಲ್ಲ. ಸೇರಿಸಲು ನಿಮ್ಮ ಆರೈಕೆದಾರರನ್ನು ಕೇಳಿ.</string>
 </resources>
