@@ -18,3 +18,8 @@ style:
     maxLineLength: 140
   MagicNumber:
     active: false
+
+naming:
+  FunctionNaming:
+    ignoreAnnotated:
+      - "Composable"
