@@ -2,6 +2,7 @@ package dev.sumukh.simplephone.ui.health
 
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.junit4.createComposeRule
+import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithText
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import dev.sumukh.simplephone.core.ProtectionState
@@ -33,6 +34,6 @@ class HealthDetailsScreenTest {
         }
         composeRule.onNodeWithText("What is wrong:").assertIsDisplayed()
         composeRule.onNodeWithText("1. Exact alarms are off; inexact fallback only.").assertIsDisplayed()
-        composeRule.onNodeWithText("Fix").assertIsDisplayed()
+        composeRule.onAllNodesWithText("Fix")[0].assertIsDisplayed()
     }
 }
