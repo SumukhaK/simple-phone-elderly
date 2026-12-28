@@ -111,7 +111,8 @@ class CallFamilyScreenTest {
         composeRule.onNodeWithText("Remove Meera?").assertIsDisplayed()
         composeRule.onNodeWithText("Cancel").performClick()
         assertEquals(ContactsIntent.RequestRemove(meera), intents.first())
-        assertEquals(1, intents.size)
+        assertEquals(ContactsIntent.CancelRemove, intents.last())
+        assertEquals(2, intents.size)
     }
 
     @Test
