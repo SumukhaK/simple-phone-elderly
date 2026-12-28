@@ -20,4 +20,18 @@
     <string name="screen_caregiver_alerts">Alerts</string>
     <string name="screen_caregiver_test_sos">Test SOS</string>
     <string name="screen_stop_check_in">Stop check-in</string>
+    <string name="status_view_details">View details</string>
+    <string name="status_fix">Fix</string>
+    <string name="status_check_again">Check again</string>
+    <string name="status_learn_more">Learn more</string>
+    <string name="last_check_in">Last check-in: %1$s</string>
+    <string name="next_expected">Next expected: %1$s</string>
+    <string name="what_is_wrong">What is wrong:</string>
+    <string name="hint_call_family">Opens your favourite contacts.</string>
+    <string name="hint_messages">Opens your messages.</string>
+    <string name="hint_emergency">Calls the emergency number after you confirm.</string>
+    <string name="hint_sos">Starts a 5-second countdown to call for help.</string>
+    <string name="hint_check_in">Tells your family you are okay.</string>
+    <string name="hint_apps">Opens your allowed apps.</string>
+    <string name="hint_caregiver">Opens caregiver settings after your PIN.</string>
 </resources>

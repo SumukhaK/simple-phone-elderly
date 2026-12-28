@@ -34,6 +34,31 @@ object ProtectionStateMapper {
         )
     }
 
+    fun map(
+        health: ProtectionState,
+        reasons: List<String>,
+        lastCheckInAt: Long?,
+        nextExpectedAt: Long?,
+        foregroundServiceRunning: Boolean,
+        observedAt: Long,
+    ): ProtectionSnapshot {
+        val state =
+            when {
+                health == ProtectionState.UNSUPPORTED -> ProtectionState.UNSUPPORTED
+                health == ProtectionState.UNKNOWN -> ProtectionState.UNKNOWN
+                health == ProtectionState.PROTECTED && reasons.isEmpty() -> ProtectionState.PROTECTED
+                else -> ProtectionState.DEGRADED
+            }
+        return ProtectionSnapshot(
+            state = state,
+            reasons = reasons,
+            lastCheckInAt = lastCheckInAt,
+            nextExpectedAt = nextExpectedAt,
+            foregroundServiceRunning = foregroundServiceRunning,
+            observedAt = observedAt,
+        )
+    }
+
     fun statusCopy(state: ProtectionState): StatusCopy =
         when (state) {
             ProtectionState.PROTECTED ->
