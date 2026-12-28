@@ -168,4 +168,13 @@
     <string name="setup_exit_title">Exit setup?</string>
     <string name="setup_exit_body">You can finish setting up later.</string>
     <string name="setup_exit_confirm">Exit setup</string>
+    <string name="caregiver_alerts_explanation">Alerts are sent when protection needs attention. SMS is optional.</string>
+    <string name="observer_url_label">Observer URL</string>
+    <string name="caregiver_sms_label">Send caregiver alerts by SMS</string>
+    <string name="caregiver_phone_label">Caregiver phone number</string>
+    <string name="alert_cooldown_label">Alert cooldown (minutes)</string>
+    <string name="save">Save</string>
+    <string name="saved">Saved</string>
+    <string name="test_alert_sent">Test alert sent</string>
+    <string name="test_alert_failed">Test alert could not be delivered</string>
 </resources>

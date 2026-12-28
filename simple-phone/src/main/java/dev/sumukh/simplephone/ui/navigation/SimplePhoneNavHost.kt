@@ -26,6 +26,9 @@ import dev.sumukh.simplephone.di.AppContainer
 import dev.sumukh.simplephone.ui.apps.AppsScreen
 import dev.sumukh.simplephone.ui.apps.AppsUiState
 import dev.sumukh.simplephone.ui.apps.AppsViewModel
+import dev.sumukh.simplephone.ui.caregiver.CaregiverAlertsScreen
+import dev.sumukh.simplephone.ui.caregiver.CaregiverAlertsUiState
+import dev.sumukh.simplephone.ui.caregiver.CaregiverAlertsViewModel
 import dev.sumukh.simplephone.ui.caregiver.CaregiverHomeScreen
 import dev.sumukh.simplephone.ui.caregiver.CaregiverPermissionsScreen
 import dev.sumukh.simplephone.ui.caregiver.CaregiverPinScreen
@@ -75,6 +78,8 @@ private data class ScreenHost(
     val appsViewModel: AppsViewModel,
     val caregiverState: CaregiverUiState,
     val caregiverViewModel: CaregiverViewModel,
+    val alertsState: CaregiverAlertsUiState,
+    val alertsViewModel: CaregiverAlertsViewModel,
     val setupState: SetupUiState,
     val setupViewModel: SetupViewModel,
     val onNavigate: (Screen) -> Unit,
@@ -102,6 +107,8 @@ fun SimplePhoneNavHost(container: AppContainer) {
     val appsState by appsViewModel.uiState.collectAsStateWithLifecycle()
     val caregiverViewModel: CaregiverViewModel = viewModel(factory = CaregiverViewModel.factory(container))
     val caregiverState by caregiverViewModel.uiState.collectAsStateWithLifecycle()
+    val alertsViewModel: CaregiverAlertsViewModel = viewModel(factory = CaregiverAlertsViewModel.factory(container))
+    val alertsState by alertsViewModel.uiState.collectAsStateWithLifecycle()
     val setupViewModel: SetupViewModel = viewModel(factory = SetupViewModel.factory(container))
     val setupState by setupViewModel.uiState.collectAsStateWithLifecycle()
     BackHandler {
@@ -130,6 +137,8 @@ fun SimplePhoneNavHost(container: AppContainer) {
             appsViewModel = appsViewModel,
             caregiverState = caregiverState,
             caregiverViewModel = caregiverViewModel,
+            alertsState = alertsState,
+            alertsViewModel = alertsViewModel,
             setupState = setupState,
             setupViewModel = setupViewModel,
             onNavigate = { screen -> navigator = navigator.navigateTo(screen) },
@@ -274,6 +283,12 @@ private fun CaregiverScreenContent(
                 onIntent = host.appsViewModel::onIntent,
                 onBack = host.onBack,
                 caregiverMode = true,
+            )
+        Screen.CaregiverAlerts ->
+            CaregiverAlertsScreen(
+                uiState = host.alertsState,
+                onIntent = host.alertsViewModel::onIntent,
+                onBack = host.onBack,
             )
         Screen.CaregiverTestSos ->
             SosScreen(

@@ -28,6 +28,7 @@ import dev.sumukh.simplephone.core.SmsGateway
 import dev.sumukh.simplephone.core.SosSessionRepository
 import dev.sumukh.simplephone.data.local.LocalStore
 import dev.sumukh.simplephone.data.local.SettingsStore
+import dev.sumukh.simplephone.data.platform.AlertDispatcher
 import dev.sumukh.simplephone.data.platform.AndroidAppLauncher
 import dev.sumukh.simplephone.data.platform.AndroidCallGateway
 import dev.sumukh.simplephone.data.platform.AndroidContactsGateway
@@ -93,6 +94,13 @@ class AppContainer(
     val appLauncher: AppLauncher = AndroidAppLauncher(appContext)
     val notificationAlertSender: NotificationAlertSender = AndroidNotificationAlertSender(appContext)
     val smsAlertSender: SmsAlertSender = AndroidSmsAlertSender(appContext)
+    val alertDispatcher: AlertDispatcher =
+        AlertDispatcher(
+            settingsRepository = settingsRepository,
+            alertRepository = alertRepository,
+            notificationSender = notificationAlertSender,
+            smsSender = smsAlertSender,
+        )
     val permissionGateway: PermissionGateway = AndroidPermissionGateway(appContext)
     val roleGateway: RoleGateway = AndroidRoleGateway(appContext)
 }
