@@ -1,6 +1,7 @@
 package dev.sumukh.simplephone
 
 import android.graphics.Bitmap
+import android.util.Log
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
@@ -125,24 +126,32 @@ class ScreenshotCaptureTest {
         val bitmap =
             InstrumentationRegistry.getInstrumentation().uiAutomation.takeScreenshot()
                 ?: error("Screenshot $name was null")
-        val file = File(screenshotDir(), "$name.png")
-        val written =
-            FileOutputStream(file).use { out ->
-                bitmap.compress(Bitmap.CompressFormat.PNG, 100, out)
-            }
-        assertTrue("Screenshot $name was not written", written && file.length() > 0L)
+        val dirs = screenshotDirs()
+        assertTrue("No screenshot directory available", dirs.isNotEmpty())
+        dirs.forEach { dir ->
+            val file = File(dir, "$name.png")
+            val written =
+                FileOutputStream(file).use { out ->
+                    bitmap.compress(Bitmap.CompressFormat.PNG, 100, out)
+                }
+            assertTrue("Screenshot $name was not written to ${file.absolutePath}", written && file.length() > 0L)
+        }
+        Log.i("ScreenshotCapture", "Saved $name to ${dirs.joinToString { it.absolutePath }}")
     }
 
-    private fun screenshotDir(): File {
+    private fun screenshotDirs(): List<File> {
         val instrumentation = InstrumentationRegistry.getInstrumentation()
-        val argument = InstrumentationRegistry.getArguments().getString("additionalTestOutputDir")
-        val dir =
-            if (argument.isNullOrBlank()) {
-                File(instrumentation.targetContext.getExternalMediaDirs().first(), "additional_test_output")
-            } else {
-                File(argument)
+        val candidates =
+            buildList {
+                val argument = InstrumentationRegistry.getArguments().getString("additionalTestOutputDir")
+                if (!argument.isNullOrBlank()) add(File(argument))
+                instrumentation.targetContext.getExternalMediaDirs().firstOrNull()?.let {
+                    add(File(it, "additional_test_output"))
+                }
+                instrumentation.targetContext.getExternalFilesDir(null)?.let {
+                    add(File(it, "additional_test_output"))
+                }
             }
-        dir.mkdirs()
-        return dir
+        return candidates.filter { it.mkdirs() || it.isDirectory }
     }
 }

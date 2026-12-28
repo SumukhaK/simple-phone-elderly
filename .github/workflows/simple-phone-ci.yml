@@ -184,6 +184,9 @@ jobs:
           script: |
             ./gradlew :simple-phone:connectedDebugAndroidTest --no-daemon --console=plain
             mkdir -p simple-phone/build/outputs/screenshots
+            adb shell ls -la /sdcard/Android/data/dev.sumukh.simplephone/files/additional_test_output || true
+            adb shell ls -la /sdcard/Android/media/dev.sumukh.simplephone/additional_test_output || true
+            adb pull /sdcard/Android/data/dev.sumukh.simplephone/files/additional_test_output/. simple-phone/build/outputs/screenshots/ || true
             adb pull /sdcard/Android/media/dev.sumukh.simplephone/additional_test_output/. simple-phone/build/outputs/screenshots/ || true
             ls -la simple-phone/build/outputs/screenshots
             test -f simple-phone/build/outputs/screenshots/01-home-screen.png
