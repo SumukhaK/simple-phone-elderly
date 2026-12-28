@@ -96,4 +96,8 @@
     <string name="sos_sms_failed">! %1$s ಅವರಿಗೆ SMS ಕಳುಹಿಸಲಾಗಿಲ್ಲ</string>
     <string name="sos_location_included">✓ ಸ್ಥಳ ಸೇರಿಸಲಾಗಿದೆ</string>
     <string name="sos_location_unavailable">! ಸ್ಥಳ ಲಭ್ಯವಿಲ್ಲ</string>
+    <string name="check_in_explanation">ನೀವು ಚೆನ್ನಾಗಿದ್ದೀರಿ ಎಂದು ಕುಟುಂಬಕ್ಕೆ ತಿಳಿಸುತ್ತದೆ.</string>
+    <string name="checking_in">ಚೆಕ್-ಇನ್ ಆಗುತ್ತಿದೆ...</string>
+    <string name="checked_in_title">✓ ಚೆಕ್-ಇನ್ ಆಗಿದೆ</string>
+    <string name="checked_in_at">ನೀವು %1$s ಕ್ಕೆ ಚೆಕ್-ಇನ್ ಆಗಿದ್ದೀರಿ.</string>
 </resources>

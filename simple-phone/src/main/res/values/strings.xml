@@ -96,4 +96,8 @@
     <string name="sos_sms_failed">! Could not send SMS to %1$s</string>
     <string name="sos_location_included">✓ Location included</string>
     <string name="sos_location_unavailable">! Location not available</string>
+    <string name="check_in_explanation">Tells your family you are okay.</string>
+    <string name="checking_in">Checking in...</string>
+    <string name="checked_in_title">✓ Checked in</string>
+    <string name="checked_in_at">You checked in at %1$s.</string>
 </resources>

@@ -23,6 +23,10 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import dev.sumukh.simplephone.R
 import dev.sumukh.simplephone.di.AppContainer
+import dev.sumukh.simplephone.ui.checkin.CheckInIntent
+import dev.sumukh.simplephone.ui.checkin.CheckInScreen
+import dev.sumukh.simplephone.ui.checkin.CheckInUiState
+import dev.sumukh.simplephone.ui.checkin.CheckInViewModel
 import dev.sumukh.simplephone.ui.contacts.CallFamilyScreen
 import dev.sumukh.simplephone.ui.contacts.ContactsUiState
 import dev.sumukh.simplephone.ui.contacts.ContactsViewModel
@@ -54,6 +58,8 @@ private data class ScreenHost(
     val emergencyViewModel: EmergencyViewModel,
     val sosState: SosUiState,
     val sosViewModel: SosViewModel,
+    val checkInState: CheckInUiState,
+    val checkInViewModel: CheckInViewModel,
     val onNavigate: (Screen) -> Unit,
     val onBack: () -> Unit,
 )
@@ -73,6 +79,8 @@ fun SimplePhoneNavHost(container: AppContainer) {
     val emergencyState by emergencyViewModel.uiState.collectAsStateWithLifecycle()
     val sosViewModel: SosViewModel = viewModel(factory = SosViewModel.factory(container))
     val sosState by sosViewModel.uiState.collectAsStateWithLifecycle()
+    val checkInViewModel: CheckInViewModel = viewModel(factory = CheckInViewModel.factory(container))
+    val checkInState by checkInViewModel.uiState.collectAsStateWithLifecycle()
     BackHandler {
         val next = navigator.back()
         if (next != null) {
@@ -93,6 +101,8 @@ fun SimplePhoneNavHost(container: AppContainer) {
             emergencyViewModel = emergencyViewModel,
             sosState = sosState,
             sosViewModel = sosViewModel,
+            checkInState = checkInState,
+            checkInViewModel = checkInViewModel,
             onNavigate = { screen -> navigator = navigator.navigateTo(screen) },
             onBack = { navigator.back()?.let { navigator = it } },
         )
@@ -150,6 +160,21 @@ private fun ScreenContent(
                 uiState = host.sosState,
                 onIntent = host.sosViewModel::onIntent,
                 onBack = host.onBack,
+            )
+        Screen.CheckIn ->
+            CheckInScreen(
+                uiState = host.checkInState,
+                onIntent = { intent ->
+                    host.checkInViewModel.onIntent(intent)
+                    if (intent == CheckInIntent.Done) {
+                        host.homeViewModel.refresh()
+                        host.onBack()
+                    }
+                },
+                onBack = {
+                    host.homeViewModel.refresh()
+                    host.onBack()
+                },
             )
         else -> PlaceholderScreen(titleRes = screen.titleRes(), onBack = host.onBack)
     }
