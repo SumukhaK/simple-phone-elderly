@@ -15,4 +15,4 @@ dependencyResolutionManagement {
 }
 
 rootProject.name = "freebuff-hourly"
-include(":core", ":app")
+include(":core", ":hourly-sdk", ":sample")

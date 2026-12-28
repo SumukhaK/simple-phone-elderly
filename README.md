@@ -220,6 +220,29 @@ No local SDK, JDK or emulator is needed.
    and check that the app reports DEGRADED when a permission is revoked.
 4. Record wake counts per day against the 240/day budget.
 
+
+## SDK module (develop branch)
+
+The `develop` branch keeps the benchmark work above and adds the standalone
+Hourly Check-in SDK from the `sdk` branch:
+
+- `core/` — pure Kotlin/JVM strategy (`Strategy`, `Baselines`, `VersionRules`, `Model`).
+- `hourly-sdk/` — Android library (`com.android.library`, namespace `dev.sumukh.hourly`).
+  Public façade: `HourlyManager` (`start`, `stop`, `wakeNow`, `health`, `reasons`,
+  `isForegroundServiceRunning`, `lastCheckinAt`, `installId`, `setObserverBaseUrl`).
+- `sample/` — minimal host app for the SDK.
+
+```kotlin
+val manager = HourlyManager.get(context)
+manager.setObserverBaseUrl("http://127.0.0.1:8787")
+manager.start()
+val health = manager.health() // PROTECTED, DEGRADED, UNKNOWN or UNSUPPORTED
+```
+
+`API_DOCS.md` documents the SDK classes and methods. The `app/` directory from
+`main` is kept for the benchmark reference app; it is not included in the
+`develop` Gradle build because AGP 9 rejects two modules with the same namespace.
+
 ## License
 
 Licensed under the [Apache License, Version 2.0](LICENSE).

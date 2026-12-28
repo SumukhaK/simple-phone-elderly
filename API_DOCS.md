@@ -1,137 +1,43 @@
-# API Documentation
+# API Documentation (SDK)
 
-Reference for all classes, interfaces, and methods in this repository.
+Reference for all public classes, interfaces, and methods on the `sdk` branch.
 
-## Module `core` (package `dev.sumukh.hourly.core`)
+## Module `hourly-sdk` — public façade (`dev.sumukh.hourly.HourlyManager`)
 
-Pure Kotlin/JVM. No Android framework types.
+```kotlin
+val manager = HourlyManager.get(context)
+```
 
-### `enum class AndroidVersion(val api: Int)`
+`class HourlyManager private constructor(context: Context)`
 
-The Android versions in scope: `V14(34)`, `V15(35)`, `V16(36)`, `V17(37)`.
-
-- `AndroidVersion.supportedApis: List<Int>` — API levels in scope.
-- `AndroidVersion.fromApi(api: Int): AndroidVersion?` — lookup by API level.
-
-### `enum class Bucket`
-
-App standby bucket: `ACTIVE`, `WORKING_SET`, `FREQUENT`, `RARE`, `RESTRICTED`.
-
-### `enum class Layer`
-
-Recovery mechanism: `FOREGROUND_SERVICE`, `ALARM`, `WORKMANAGER`, `PUSH_STUB`,
-`BOOT_RECEIVER`.
-
-### `enum class AlarmMode`
-
-`EXACT_ALLOW_WHILE_IDLE`, `INEXACT_ALLOW_WHILE_IDLE`, `NONE`.
-
-### `data class Duty(intervalMs, toleranceMs, detectionLimitMs)`
-
-The duty the app must keep. Defaults: 1 hour interval, 15 minutes tolerance,
-3 hours detection limit.
-
-### `data class PlatformState(...)`
-
-Snapshot of state observable from documented public APIs.
-
-| Field | Type | Meaning |
+| Method | Returns | Description |
 |---|---|---|
-| `apiLevel` | `Int` | Android API level |
-| `bucket` | `Bucket` | App standby bucket |
-| `dozing` | `Boolean` | Device is in Doze |
-| `backgroundRestricted` | `Boolean` | Background restricted by user |
-| `exactAlarmAllowed` | `Boolean` | Exact alarms allowed |
-| `batteryExempt` | `Boolean` | Battery optimization exempt |
-| `forceStopped` | `Boolean` | Force-stopped (always false: no public API) |
-| `fgsTimedOut` | `Boolean` | dataSync FGS time limit reached |
-| `fgsHoursUsed24h` | `Double` | FGS hours used today |
-| `startedFromBoot` | `Boolean` | Wake came from boot broadcast |
-| `fingerprintChanged` | `Boolean` | System update detected |
-| `lastCheckinAgeMs` | `Long` | Age of last check-in |
+| `HourlyManager.get(context: Context)` | `HourlyManager` | Get a manager bound to the application context |
+| `start()` | `Unit` | Start the hourly check-in. Safe to call more than once |
+| `stop()` | `Unit` | Stop the foreground service and all wake sources |
+| `wakeNow(source: String = "manual")` | `Unit` | Run one wake step now |
+| `health()` | `Health` | Current reported health: PROTECTED, DEGRADED, UNKNOWN, UNSUPPORTED |
+| `reasons()` | `List<String>` | Reasons for the current health. Empty when PROTECTED |
+| `isForegroundServiceRunning()` | `Boolean` | True when the dataSync FGS is running |
+| `lastCheckinAt()` | `Long` | Epoch ms of the last successful check-in; 0 means never |
+| `installId()` | `String` | Random install id. No personal data is stored |
+| `setObserverBaseUrl(url: String)` | `Unit` | Set the observer base URL |
 
-### `data class Plan(...)`
+## Module `hourly-sdk` — internals (`dev.sumukh.hourly`)
 
-The plan the strategy asks the Android shell to apply: `layers: Set<Layer>`,
-`alarmMode`, `alarmIntervalMs`, `workIntervalMs`, `fgsAllowed`,
-`pushIntervalMs`, `fgsLoopCheckin`, `reason: String`.
+### `object AppConfig`
 
-### `enum class Health`
-
-`PROTECTED`, `DEGRADED`, `UNKNOWN`, `UNSUPPORTED`.
-
-### `data class Assessment(health: Health, reasons: List<String>)`
-
-Result of `Strategy.assess()`. `status: String` returns `health.name`.
-
-### `enum class Baseline`
-
-`B0`, `B1`, `B2`.
-
-### `object Strategy`
-
-- `plan(state: PlatformState, duty: Duty): Plan` — E5 plan: alarm chain at the
-  duty interval, WorkManager fallback at the duty interval + 5 s, boot receiver,
-  foreground service when allowed (holds process, no loop check-in), no push.
-- `assess(state: PlatformState, duty: Duty): Assessment` — reports the truth.
-  PROTECTED only when no protection is lost. UNKNOWN on force stop. UNSUPPORTED
-  below API 34.
-
-### `object Baselines`
-
-- `FGS_CAP_SAFETY_HOURS: Double` — 5.5 h safety margin under the 6 h cap.
-- `fgsAllowed(state: PlatformState): Boolean` — can the app keep a dataSync FGS?
-- `alarmMode(state: PlatformState): AlarmMode` — exact when allowed, else inexact.
-- `b0(state, duty): Plan` — FGS (START_STICKY) + boot receiver.
-- `b1(state, duty): Plan` — B0 + WorkManager check.
-- `b2(state, duty): Plan` — B1 + alarm chain + push stub.
-- `plan(baseline: Baseline, state: PlatformState, duty: Duty): Plan` — dispatch.
-
-### `object VersionRules`
-
-All version checks cite a documented platform difference.
-
-- `isSupportedApi(api: Int): Boolean` — true for API 34–37.
-- `exactAlarmOffByDefault(api: Int): Boolean` — API 34+.
-- `forceStopCancelsPendingIntents(api: Int): Boolean` — API 35+.
-- `dataSyncFgsCapped(api: Int): Boolean` — API 35+.
-- `DATA_SYNC_FGS_LIMIT_HOURS: Double` — 6.0.
-- `bootReceiverCannotStartDataSyncFgs(api: Int): Boolean` — API 35+.
-- `jobsShareQuotaWithFgs(api: Int): Boolean` — API 36+.
-- `memoryLimitKillPossible(api: Int): Boolean` — API 37+.
-- `backgroundAudioRestricted(api: Int): Boolean` — API 37+.
-
-## Module `app` (package `dev.sumukh.hourly`)
-
-Android shell and benchmark instrumentation.
-
-### `class HourlyApp : Application`
-
-Application entry point.
-
-### `class MainActivity : Activity`
-
-Minimal launcher screen. Marks user interaction and runs one wake with source
-`launch`.
+- `duty: Duty` — from BuildConfig: `DUTY_INTERVAL_MS` (default 1 h),
+  `DUTY_TOLERANCE_MS` (default 15 min), `DUTY_DETECTION_MS` (default 3 h).
+- `PACKAGE`, `PUSH_ACTION` — constants.
+- `observerBase: String` — mutable observer base URL (default
+  `http://127.0.0.1:8787`).
 
 ### `object Engine`
-
-Runs one wake step.
 
 - `fgsLoopCheckin: Boolean` — whether the FGS loop does periodic check-ins.
 - `wake(context: Context, source: String, fromBoot: Boolean = false)` — observe,
   assess, plan, apply layers, report status, check in if due. Never throws.
-- Private helpers: `runWake`, `applyPlan`, `reportStatus`, `startFgs`,
-  `stopEverything`, `notifyUnsupported`.
-
-### `object AppConfig`
-
-Fixed build configuration.
-
-- `duty: Duty` — from `BuildConfig` (`DUTY_INTERVAL_MS`, `DUTY_TOLERANCE_MS`,
-  `DUTY_DETECTION_MS`).
-- `PACKAGE`, `PUSH_ACTION`, `OBSERVER_BASE` — constants.
-- `baseline: Baseline?` — null means CURRENT strategy.
 
 ### `class StateStore`
 
@@ -151,7 +57,7 @@ Methods: `ensureInitialized()`, `markFgsTimeout(now)`, `fgsTimedOutNow(now)`,
 
 ### `object ObserverClient`
 
-HTTP client for the local test observer. Never sends personal data.
+HTTP client for the status observer.
 
 - `checkin(installId: String, source: String): Boolean`
 - `wake(source: String): Boolean`
@@ -162,8 +68,7 @@ HTTP client for the local test observer. Never sends personal data.
 
 - `ensure(ctx, mode: AlarmMode, intervalMs: Long)` — schedules one exact or
   inexact wake. Never uses `setAlarmClock`.
-- `cancel(ctx)`
-- `onFired(ctx)`
+- `cancel(ctx)`, `onFired(ctx)`
 - `AlarmReceiver.onReceive(context, intent)` — wakes Engine with source `alarm`.
 
 ### `object WorkScheduler` and `class CheckinWorker`
@@ -177,27 +82,105 @@ HTTP client for the local test observer. Never sends personal data.
 dataSync foreground service. Holds the process. Honors the Android 15+ 6 h/24 h
 limit through `onTimeout`.
 
-- `onCreate()`, `onStartCommand(intent, flags, startId)`, `onBind(intent)`,
-  `onTimeout(startId, fgsType)`, `onDestroy()`
+- Lifecycle: `onCreate()`, `onStartCommand(intent, flags, startId)`,
+  `onBind(intent)`, `onTimeout(startId, fgsType)`, `onDestroy()`
 - Companion: `CHANNEL_ID`, `NOTIF_ID`, `ACTION_STOP`, `isRunning`, `stop(ctx)`.
 
 ### `class BootReceiver : BroadcastReceiver`
 
-Re-arms after boot, app update, and clock changes. Wakes Engine with source
-`boot`.
+Re-arms after boot, app update, and clock changes. Wakes Engine with source `boot`.
 
 ### `class PushStubReceiver : BroadcastReceiver`
 
 Local stand-in for a push wake. Wakes Engine with source `push`.
 
-## Module `app` tests (`core/src/test`)
+## Module `core` (`dev.sumukh.hourly.core`)
 
-### `class StrategyContractTest`
+Pure Kotlin/JVM. No Android framework types.
 
-Immutable contract tests for `Strategy`:
-- plan includes alarm and boot layers;
-- WorkManager layer requires a positive interval;
-- FGS only when allowed;
-- boot restrictions are respected;
-- assess never reports PROTECTED on loss of protection;
-- unsupported API levels are reported.
+### `enum class AndroidVersion(val api: Int)`
+
+`V14(34)`, `V15(35)`, `V16(36)`, `V17(37)`.
+
+- `AndroidVersion.supportedApis: List<Int>`
+- `AndroidVersion.fromApi(api: Int): AndroidVersion?`
+
+### `enum class Bucket`
+
+`ACTIVE`, `WORKING_SET`, `FREQUENT`, `RARE`, `RESTRICTED`.
+
+### `enum class Layer`
+
+`FOREGROUND_SERVICE`, `ALARM`, `WORKMANAGER`, `PUSH_STUB`, `BOOT_RECEIVER`.
+
+### `enum class AlarmMode`
+
+`EXACT_ALLOW_WHILE_IDLE`, `INEXACT_ALLOW_WHILE_IDLE`, `NONE`.
+
+### `data class Duty(intervalMs, toleranceMs, detectionLimitMs)`
+
+Defaults: 1 hour, 15 minutes, 3 hours.
+
+### `data class PlatformState(...)`
+
+`apiLevel`, `bucket`, `dozing`, `backgroundRestricted`, `exactAlarmAllowed`,
+`batteryExempt`, `forceStopped`, `fgsTimedOut`, `fgsHoursUsed24h`,
+`startedFromBoot`, `fingerprintChanged`, `lastCheckinAgeMs`.
+
+### `data class Plan(...)`
+
+`layers: Set<Layer>`, `alarmMode`, `alarmIntervalMs`, `workIntervalMs`,
+`fgsAllowed`, `pushIntervalMs`, `fgsLoopCheckin`, `reason: String`.
+
+### `enum class Health`
+
+`PROTECTED`, `DEGRADED`, `UNKNOWN`, `UNSUPPORTED`.
+
+### `data class Assessment(health: Health, reasons: List<String>)`
+
+`status: String` returns `health.name`.
+
+### `enum class Baseline`
+
+`B0`, `B1`, `B2`.
+
+### `object Strategy`
+
+- `plan(state: PlatformState, duty: Duty): Plan` — alarm at the duty interval,
+  WorkManager fallback at the duty interval + 5 s, boot receiver, FGS when
+  allowed (holds process, no loop check-in), no push.
+- `assess(state: PlatformState, duty: Duty): Assessment` — reports the truth.
+  PROTECTED only when no protection is lost. UNKNOWN on force stop. UNSUPPORTED
+  below API 34.
+
+### `object Baselines`
+
+- `FGS_CAP_SAFETY_HOURS: Double` (5.5), `fgsAllowed(state): Boolean`,
+  `alarmMode(state): AlarmMode`
+- `b0(state, duty)`, `b1(state, duty)`, `b2(state, duty)`, `plan(baseline, state, duty)`
+
+### `object VersionRules`
+
+- `isSupportedApi(api): Boolean`
+- `exactAlarmOffByDefault(api): Boolean`
+- `forceStopCancelsPendingIntents(api): Boolean`
+- `dataSyncFgsCapped(api): Boolean`
+- `DATA_SYNC_FGS_LIMIT_HOURS: Double` (6.0)
+- `bootReceiverCannotStartDataSyncFgs(api): Boolean`
+- `jobsShareQuotaWithFgs(api): Boolean`
+- `memoryLimitKillPossible(api): Boolean`
+- `backgroundAudioRestricted(api): Boolean`
+
+## Module `sample` (`dev.sumukh.hourly.sample`)
+
+### `class SampleActivity : Activity`
+
+Minimal host app. Shows health, reasons, FGS state and last check-in time.
+Has "Start hourly check-in" and "Stop" buttons that call `HourlyManager`.
+
+## Tests (`core/src/test`)
+
+`StrategyContractTest` — immutable contract tests for `Strategy`: alarm and boot
+layers present, WorkManager needs a positive interval, FGS only when allowed,
+boot restrictions respected, never PROTECTED on loss of protection, unsupported
+API levels reported.
