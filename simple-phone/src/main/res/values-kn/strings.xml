@@ -60,4 +60,12 @@
     <string name="type_message_first">ಮೊದಲು ಸಂದೇಶವನ್ನು ಟೈಪ್ ಮಾಡಿ.</string>
     <string name="send_to_semantics">%1$s ಅವರಿಗೆ ಕಳುಹಿಸಿ</string>
     <string name="conversation_semantics">%1$s ಅವರಿಗೆ ಸಂದೇಶ. %2$s</string>
+    <string name="emergency_number_label">ತುರ್ತು ಸಂಖ್ಯೆ</string>
+    <string name="emergency_explanation">ಇದು ತುರ್ತು ಸೇವೆಗಳಿಗೆ ಕರೆ ಮಾಡುತ್ತದೆ.</string>
+    <string name="call_emergency_number">%1$s ಗೆ ಕರೆ ಮಾಡಿ</string>
+    <string name="emergency_confirm_title">ತುರ್ತು ಸಂಖ್ಯೆಗೆ ಕರೆ ಮಾಡಬೇಕೇ?</string>
+    <string name="emergency_confirm_body">ಇದು ತುರ್ತು ಸೇವೆಗಳಿಗೆ ಕರೆ ಮಾಡುತ್ತದೆ. ಸಂಖ್ಯೆ: %1$s</string>
+    <string name="emergency_calling">ತುರ್ತು ಸೇವೆಗಳಿಗೆ ಕರೆ ಮಾಡಲಾಗುತ್ತಿದೆ</string>
+    <string name="emergency_opened_dialer">ತುರ್ತು ಸಂಖ್ಯೆಗಾಗಿ ಡಯಲರ್ ತೆರೆಯಲಾಗಿದೆ</string>
+    <string name="done">ಮುಗಿದಿದೆ</string>
 </resources>

@@ -24,15 +24,34 @@ import androidx.lifecycle.viewmodel.compose.viewModel
 import dev.sumukh.simplephone.R
 import dev.sumukh.simplephone.di.AppContainer
 import dev.sumukh.simplephone.ui.contacts.CallFamilyScreen
+import dev.sumukh.simplephone.ui.contacts.ContactsUiState
 import dev.sumukh.simplephone.ui.contacts.ContactsViewModel
+import dev.sumukh.simplephone.ui.emergency.EmergencyScreen
+import dev.sumukh.simplephone.ui.emergency.EmergencyUiState
+import dev.sumukh.simplephone.ui.emergency.EmergencyViewModel
 import dev.sumukh.simplephone.ui.health.HealthDetailsScreen
 import dev.sumukh.simplephone.ui.home.HomeScreen
+import dev.sumukh.simplephone.ui.home.HomeUiState
 import dev.sumukh.simplephone.ui.home.HomeViewModel
 import dev.sumukh.simplephone.ui.messages.ComposeMessageScreen
 import dev.sumukh.simplephone.ui.messages.MessagesIntent
 import dev.sumukh.simplephone.ui.messages.MessagesScreen
+import dev.sumukh.simplephone.ui.messages.MessagesUiState
 import dev.sumukh.simplephone.ui.messages.MessagesViewModel
 import dev.sumukh.simplephone.ui.theme.SimplePhoneDimens
+
+private data class ScreenHost(
+    val homeState: HomeUiState,
+    val homeViewModel: HomeViewModel,
+    val contactsState: ContactsUiState,
+    val contactsViewModel: ContactsViewModel,
+    val messagesState: MessagesUiState,
+    val messagesViewModel: MessagesViewModel,
+    val emergencyState: EmergencyUiState,
+    val emergencyViewModel: EmergencyViewModel,
+    val onNavigate: (Screen) -> Unit,
+    val onBack: () -> Unit,
+)
 
 @Composable
 fun SimplePhoneNavHost(container: AppContainer) {
@@ -45,6 +64,8 @@ fun SimplePhoneNavHost(container: AppContainer) {
     val contactsState by contactsViewModel.uiState.collectAsStateWithLifecycle()
     val messagesViewModel: MessagesViewModel = viewModel(factory = MessagesViewModel.factory(container))
     val messagesState by messagesViewModel.uiState.collectAsStateWithLifecycle()
+    val emergencyViewModel: EmergencyViewModel = viewModel(factory = EmergencyViewModel.factory(container))
+    val emergencyState by emergencyViewModel.uiState.collectAsStateWithLifecycle()
     BackHandler {
         val next = navigator.back()
         if (next != null) {
@@ -53,46 +74,69 @@ fun SimplePhoneNavHost(container: AppContainer) {
             Toast.makeText(context, pressHomeMessage, Toast.LENGTH_SHORT).show()
         }
     }
-    when (val current = navigator.current) {
+    val host =
+        ScreenHost(
+            homeState = homeState,
+            homeViewModel = homeViewModel,
+            contactsState = contactsState,
+            contactsViewModel = contactsViewModel,
+            messagesState = messagesState,
+            messagesViewModel = messagesViewModel,
+            emergencyState = emergencyState,
+            emergencyViewModel = emergencyViewModel,
+            onNavigate = { screen -> navigator = navigator.navigateTo(screen) },
+            onBack = { navigator.back()?.let { navigator = it } },
+        )
+    ScreenContent(screen = navigator.current, host = host)
+}
+
+@Composable
+private fun ScreenContent(
+    screen: Screen,
+    host: ScreenHost,
+) {
+    when (screen) {
         Screen.Home ->
             HomeScreen(
-                uiState = homeState,
-                onIntent = homeViewModel::onIntent,
-                onNavigate = { screen -> navigator = navigator.navigateTo(screen) },
+                uiState = host.homeState,
+                onIntent = host.homeViewModel::onIntent,
+                onNavigate = host.onNavigate,
             )
         Screen.HealthDetails ->
             HealthDetailsScreen(
-                uiState = homeState,
-                onIntent = homeViewModel::onIntent,
-                onBack = { navigator.back()?.let { navigator = it } },
+                uiState = host.homeState,
+                onIntent = host.homeViewModel::onIntent,
+                onBack = host.onBack,
             )
         Screen.CallFamily ->
             CallFamilyScreen(
-                uiState = contactsState,
-                onIntent = contactsViewModel::onIntent,
-                onBack = { navigator.back()?.let { navigator = it } },
+                uiState = host.contactsState,
+                onIntent = host.contactsViewModel::onIntent,
+                onBack = host.onBack,
             )
         Screen.Messages ->
             MessagesScreen(
-                uiState = messagesState,
-                onBack = { navigator.back()?.let { navigator = it } },
-                onNewMessage = { navigator = navigator.navigateTo(Screen.ComposeMessage) },
+                uiState = host.messagesState,
+                onBack = host.onBack,
+                onNewMessage = { host.onNavigate(Screen.ComposeMessage) },
                 onOpenConversation = { contact ->
-                    messagesViewModel.onIntent(MessagesIntent.SelectRecipient(contact))
-                    navigator = navigator.navigateTo(Screen.ComposeMessage)
+                    host.messagesViewModel.onIntent(MessagesIntent.SelectRecipient(contact))
+                    host.onNavigate(Screen.ComposeMessage)
                 },
             )
         Screen.ComposeMessage ->
             ComposeMessageScreen(
-                uiState = messagesState,
-                onIntent = messagesViewModel::onIntent,
-                onBack = { navigator.back()?.let { navigator = it } },
+                uiState = host.messagesState,
+                onIntent = host.messagesViewModel::onIntent,
+                onBack = host.onBack,
             )
-        else ->
-            PlaceholderScreen(
-                titleRes = current.titleRes(),
-                onBack = { navigator.back()?.let { navigator = it } },
+        Screen.Emergency ->
+            EmergencyScreen(
+                uiState = host.emergencyState,
+                onIntent = host.emergencyViewModel::onIntent,
+                onBack = host.onBack,
             )
+        else -> PlaceholderScreen(titleRes = screen.titleRes(), onBack = host.onBack)
     }
 }
 
