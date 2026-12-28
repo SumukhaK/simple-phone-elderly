@@ -29,7 +29,7 @@ class CaregiverScreenTest {
         HomeUiState(
             state = ProtectionState.DEGRADED,
             statusCopy = ProtectionStateMapper.statusCopy(ProtectionState.DEGRADED),
-            reasons = ProtectionStateMapper.mapReasons(listOf("exact alarms are not allowed")),
+            reasons = ProtectionStateMapper.mapReasons(listOf("exact alarms are not allowed; inexact fallback only")),
             lastCheckInAt = 1_700_000_000_000L,
             nextExpectedAt = 1_700_003_600_000L,
             foregroundServiceRunning = true,
