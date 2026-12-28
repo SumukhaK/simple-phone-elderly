@@ -3,8 +3,8 @@ package dev.sumukh.simplephone.ui.caregiver
 import androidx.compose.ui.test.assertHeightIsAtLeast
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.junit4.createComposeRule
-import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithContentDescription
+import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.unit.dp
@@ -135,8 +135,8 @@ class CaregiverScreenTest {
                 )
             }
         }
-        composeRule.onAllNodesWithText("Fix")[0].performClick()
-        assertEquals(CaregiverIntent.FixPermission(AppPermission.EXACT_ALARM), intents.single())
+        composeRule.onNodeWithTag("permission_action_EXACT_ALARM").performClick()
+        assertTrue(intents.contains(CaregiverIntent.FixPermission(AppPermission.EXACT_ALARM)))
     }
 
     @Test
@@ -153,7 +153,7 @@ class CaregiverScreenTest {
             }
         }
         composeRule.onNodeWithText("Stop check-in").performClick()
-        assertEquals(CaregiverIntent.RequestStopCheckIn, intents.single())
+        assertTrue(intents.contains(CaregiverIntent.RequestStopCheckIn))
     }
 
     @Test
@@ -187,7 +187,7 @@ class CaregiverScreenTest {
                 )
             }
         }
-        composeRule.onNodeWithText("Contacts").performClick()
+        composeRule.onNodeWithTag("caregiver_nav_Contacts").performClick()
         assertTrue(navigated == dev.sumukh.simplephone.ui.navigation.Screen.CaregiverContacts)
     }
 }

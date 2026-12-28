@@ -35,6 +35,7 @@ fun PermissionRow(
     actionLabel: String,
     onAction: () -> Unit,
     modifier: Modifier = Modifier,
+    buttonModifier: Modifier = Modifier,
 ) {
     Card(
         modifier = modifier.fillMaxWidth(),
@@ -75,7 +76,8 @@ fun PermissionRow(
                 modifier =
                     Modifier
                         .fillMaxWidth()
-                        .heightIn(min = SimplePhoneDimens.secondaryButtonHeight),
+                        .heightIn(min = SimplePhoneDimens.secondaryButtonHeight)
+                        .then(buttonModifier),
             ) {
                 Text(text = actionLabel, style = MaterialTheme.typography.bodyLarge)
             }
