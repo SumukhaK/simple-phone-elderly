@@ -78,6 +78,24 @@ interface AppLauncher {
     fun launch(packageName: String): Boolean
 }
 
+/** Permissions shown in the caregiver checklist. */
+enum class AppPermission {
+    NOTIFICATIONS,
+    EXACT_ALARM,
+    BATTERY_OPTIMIZATION,
+    CALL_PHONE,
+    SEND_SMS,
+    CONTACTS,
+    LOCATION,
+}
+
+/** Checks runtime permissions and opens the relevant system settings screen. */
+interface PermissionGateway {
+    fun isGranted(permission: AppPermission): Boolean
+
+    fun openSettings(permission: AppPermission)
+}
+
 /** Sends caregiver alerts as notifications. */
 interface NotificationAlertSender {
     fun send(

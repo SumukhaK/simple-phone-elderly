@@ -26,6 +26,11 @@ import dev.sumukh.simplephone.di.AppContainer
 import dev.sumukh.simplephone.ui.apps.AppsScreen
 import dev.sumukh.simplephone.ui.apps.AppsUiState
 import dev.sumukh.simplephone.ui.apps.AppsViewModel
+import dev.sumukh.simplephone.ui.caregiver.CaregiverHomeScreen
+import dev.sumukh.simplephone.ui.caregiver.CaregiverPermissionsScreen
+import dev.sumukh.simplephone.ui.caregiver.CaregiverPinScreen
+import dev.sumukh.simplephone.ui.caregiver.CaregiverUiState
+import dev.sumukh.simplephone.ui.caregiver.CaregiverViewModel
 import dev.sumukh.simplephone.ui.checkin.CheckInIntent
 import dev.sumukh.simplephone.ui.checkin.CheckInScreen
 import dev.sumukh.simplephone.ui.checkin.CheckInUiState
@@ -65,6 +70,8 @@ private data class ScreenHost(
     val checkInViewModel: CheckInViewModel,
     val appsState: AppsUiState,
     val appsViewModel: AppsViewModel,
+    val caregiverState: CaregiverUiState,
+    val caregiverViewModel: CaregiverViewModel,
     val onNavigate: (Screen) -> Unit,
     val onBack: () -> Unit,
 )
@@ -88,6 +95,8 @@ fun SimplePhoneNavHost(container: AppContainer) {
     val checkInState by checkInViewModel.uiState.collectAsStateWithLifecycle()
     val appsViewModel: AppsViewModel = viewModel(factory = AppsViewModel.factory(container))
     val appsState by appsViewModel.uiState.collectAsStateWithLifecycle()
+    val caregiverViewModel: CaregiverViewModel = viewModel(factory = CaregiverViewModel.factory(container))
+    val caregiverState by caregiverViewModel.uiState.collectAsStateWithLifecycle()
     BackHandler {
         val next = navigator.back()
         if (next != null) {
@@ -112,6 +121,8 @@ fun SimplePhoneNavHost(container: AppContainer) {
             checkInViewModel = checkInViewModel,
             appsState = appsState,
             appsViewModel = appsViewModel,
+            caregiverState = caregiverState,
+            caregiverViewModel = caregiverViewModel,
             onNavigate = { screen -> navigator = navigator.navigateTo(screen) },
             onBack = { navigator.back()?.let { navigator = it } },
         )
@@ -120,6 +131,24 @@ fun SimplePhoneNavHost(container: AppContainer) {
 
 @Composable
 private fun ScreenContent(
+    screen: Screen,
+    host: ScreenHost,
+) {
+    when (screen) {
+        Screen.Caregiver,
+        Screen.CaregiverPermissions,
+        Screen.CaregiverContacts,
+        Screen.CaregiverApps,
+        Screen.CaregiverAlerts,
+        Screen.CaregiverTestSos,
+        Screen.StopCheckIn,
+        -> CaregiverScreenContent(screen = screen, host = host)
+        else -> PrimaryScreenContent(screen = screen, host = host)
+    }
+}
+
+@Composable
+private fun PrimaryScreenContent(
     screen: Screen,
     host: ScreenHost,
 ) {
@@ -189,6 +218,57 @@ private fun ScreenContent(
             AppsScreen(
                 uiState = host.appsState,
                 onIntent = host.appsViewModel::onIntent,
+                onBack = host.onBack,
+            )
+        else -> PlaceholderScreen(titleRes = screen.titleRes(), onBack = host.onBack)
+    }
+}
+
+@Composable
+private fun CaregiverScreenContent(
+    screen: Screen,
+    host: ScreenHost,
+) {
+    when (screen) {
+        Screen.Caregiver ->
+            if (host.caregiverState.locked) {
+                CaregiverPinScreen(
+                    uiState = host.caregiverState,
+                    onIntent = host.caregiverViewModel::onIntent,
+                    onBack = host.onBack,
+                )
+            } else {
+                CaregiverHomeScreen(
+                    uiState = host.caregiverState,
+                    onIntent = host.caregiverViewModel::onIntent,
+                    onNavigate = host.onNavigate,
+                    onBack = host.onBack,
+                )
+            }
+        Screen.CaregiverPermissions ->
+            CaregiverPermissionsScreen(
+                uiState = host.caregiverState,
+                onIntent = host.caregiverViewModel::onIntent,
+                onBack = host.onBack,
+            )
+        Screen.CaregiverContacts ->
+            CallFamilyScreen(
+                uiState = host.contactsState,
+                onIntent = host.contactsViewModel::onIntent,
+                onBack = host.onBack,
+                caregiverMode = true,
+            )
+        Screen.CaregiverApps ->
+            AppsScreen(
+                uiState = host.appsState,
+                onIntent = host.appsViewModel::onIntent,
+                onBack = host.onBack,
+                caregiverMode = true,
+            )
+        Screen.CaregiverTestSos ->
+            SosScreen(
+                uiState = host.sosState,
+                onIntent = host.sosViewModel::onIntent,
                 onBack = host.onBack,
             )
         else -> PlaceholderScreen(titleRes = screen.titleRes(), onBack = host.onBack)
