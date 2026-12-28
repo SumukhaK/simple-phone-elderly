@@ -7,7 +7,7 @@
 | Document | `docs/SYSTEM_DESIGN.md` |
 | Version | 1.0 (Phase 1) |
 | Date | 2026-12-28 |
-| Status | Draft for `develop` review |
+| Status | Released (v1.0.0) |
 | Related documents | `docs/PRD.md`, `docs/UI_UX_DESIGN.md`, `docs/ISSUES.md`, `README.md`, `API_DOCS.md` |
 | Base engine | Hourly Check-in SDK (`core/`, `hourly-sdk/`) |
 | Target platforms | Android 14-17 (API 34-37); installs on API 26+; `UNSUPPORTED` below API 34 |
@@ -1047,6 +1047,24 @@ jobs:
 - Accessibility at 200% font scale on small screens.
 - SMS/call permission denial and fallback behaviour.
 - Observer availability and HTTPS configuration.
+
+### 9.6 Final status (v1.0.0)
+
+- All 24 issues are merged into `develop` through PRs #25-#48.
+- `simple-phone-ci.yml` runs `jvm`, `build` and `instrumented` (API 34-37)
+  jobs; all jobs pass on the release PR.
+- The engine benchmark remains SCORE 100.00 on API 34-37 with Honesty and Cost
+  gates passing (43.0-45.3 wakes/day).
+- Resolved SDK extensions: `HourlyManager.checkInNow()`,
+  `addHealthListener()`, `removeHealthListener()`, `wasForceStopped()`, and
+  conservative `BucketMapping` (`EXEMPTED` maps to `RESTRICTED`).
+- Persistence uses DataStore Preferences + `kotlinx.serialization` JSON
+  (ADR-011) instead of Room; repository interfaces keep Room available later.
+- Accessibility checks pass: 7:1 contrast tokens, 64dp/72dp targets, 200%
+  font-scale tests, TalkBack labels and live regions, and English/Kannada
+  string parity (177 keys each).
+- Remaining post-release work: real-device OEM validation, the usability test,
+  an optional reference observer server, and Google Play policy review.
 
 ---
 

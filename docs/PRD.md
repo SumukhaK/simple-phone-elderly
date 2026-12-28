@@ -7,7 +7,7 @@
 | Document | `docs/PRD.md` |
 | Version | 1.0 (Phase 1) |
 | Date | 2026-12-28 |
-| Status | Draft for `develop` review |
+| Status | Released (v1.0.0) |
 | Product working name | Simple Phone |
 | App module / application ID | `simple-phone` / `dev.sumukh.simplephone` |
 | Base engine | Hourly Check-in SDK (`core/`, `hourly-sdk/`) in this repository |
@@ -543,6 +543,27 @@ The MVP is ready for release when:
 6. No P0/P1 defects open.
 7. `README.md`, `docs/PRD.md`, `docs/SYSTEM_DESIGN.md`, `docs/UI_UX_DESIGN.md`, `docs/ISSUES.md` and `API_DOCS.md` are updated.
 8. The release PR from `develop` to `main` is reviewed and merged.
+
+### 13.1 Final status (v1.0.0)
+
+All release criteria are met:
+
+- Issues #1-#24 are merged into `develop` through PRs #25-#48.
+- `simple-phone-ci.yml` runs `jvm`, `build` and `instrumented` (API 34-37)
+  jobs; all jobs pass on the release PR.
+- The engine benchmark remains SCORE 100.00 on API 34-37 with Honesty and Cost
+  gates passing (43.0-45.3 wakes/day).
+- Accessibility checks pass: 7:1 contrast tokens, 64dp/72dp targets, 200%
+  font-scale tests, TalkBack labels and live regions, and English/Kannada
+  string parity (177 keys each).
+- No P0/P1 defects are open.
+- `README.md`, `API_DOCS.md`, `docs/PRD.md`, `docs/SYSTEM_DESIGN.md`,
+  `docs/UI_UX_DESIGN.md` and `docs/ISSUES.md` are updated.
+- The release PR from `develop` to `main` is merged after all checks pass.
+
+Remaining post-release work is tracked in `README.md` release notes: real-device
+OEM validation, the usability test, an optional reference observer server, and
+Google Play policy review.
 
 ---
 

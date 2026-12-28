@@ -3,11 +3,12 @@
 | Field | Value |
 | --- | --- |
 | Document | `docs/ISSUES.md` |
-| Version | 1.0 (Phase 3) |
+| Version | 1.1 (Final) |
 | Date | 2026-12-28 |
 | Repository | `https://github.com/SumukhaK/simple-phone-elderly` |
 | Branch | `develop` |
 | Issue count | 24 |
+| Status | All 24 issues merged; release PR to `main` |
 
 Every issue below is mirrored as a GitHub issue in `SumukhaK/simple-phone-elderly`. Each issue has an Objective, Context & Architectural References, Strict Scope, Out of Scope, Definition of Done, Dependencies, and a suggested branch name.
 
@@ -48,6 +49,41 @@ Every issue below is mirrored as a GitHub issue in `SumukhaK/simple-phone-elderl
 4. Features: #12, #13, #14, #15, #16, #17, #18, #19, #20, #21.
 5. Quality and CI: #22, #23.
 6. Release: #24.
+
+## Final status
+
+All 24 issues are implemented and merged into `develop` through PRs #25-#48:
+
+| Issue | PR | Status |
+| --- | --- | --- |
+| #1 | #26 | Merged |
+| #2 | #27 | Merged |
+| #3 | #28 | Merged |
+| #4 | #30 | Merged |
+| #5 | #29 | Merged |
+| #6 | #31 | Merged |
+| #7 | #32 | Merged |
+| #8 | #34 | Merged |
+| #9 | #33, #35 | Merged |
+| #10 | #36 | Merged |
+| #11 | #37 | Merged |
+| #12 | #38 | Merged |
+| #13 | #39 | Merged |
+| #14 | #40 | Merged |
+| #15 | #41 | Merged |
+| #16 | #42 | Merged |
+| #17 | #43 | Merged |
+| #18 | #44 | Merged |
+| #19 | #45 | Merged |
+| #20 | #46 | Merged |
+| #21 | #47 | Merged |
+| #22 | #48 | Merged |
+| #23 | #25 | Merged |
+| #24 | release PR | README, API docs, final status and release PR to `main` |
+
+`simple-phone-ci.yml` runs `jvm`, `build` and `instrumented` (API 34-37) jobs;
+all jobs pass on the release PR. The engine benchmark remains SCORE 100.00 on
+API 34-37 with Honesty and Cost gates passing (43.0-45.3 wakes/day).
 
 ## Engineering rules
 

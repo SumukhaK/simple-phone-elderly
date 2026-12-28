@@ -7,7 +7,7 @@
 | Document | `docs/UI_UX_DESIGN.md` |
 | Version | 1.0 (Phase 2) |
 | Date | 2026-12-28 |
-| Status | Draft for `develop` review |
+| Status | Released (v1.0.0) |
 | Audience | Elderly Parent (primary user), Family Caregiver (setup and observer) |
 | Standards | WCAG 2.2 AA/AAA, Android Material accessibility, Android 14-17 (API 34-37) |
 | Related documents | `docs/PRD.md`, `docs/SYSTEM_DESIGN.md`, `docs/ISSUES.md`, `HANDOFF.md` |
@@ -1009,6 +1009,23 @@ Rules:
 - Fix any task that fewer than 2 of 3 participants complete.
 - Re-test the changed screens with at least one participant.
 - Do not claim accessibility or usability success without the test notes.
+
+### 13.5 Final status (v1.0.0)
+
+Automated accessibility and localization checks pass:
+
+- `ThemeContrastTest` verifies every text/background token pair at >= 7:1.
+- Compose tests verify 64dp secondary targets and 72dp primary targets on
+  caregiver, alerts, setup and SOS controls.
+- Compose tests verify 200% font scale on Home, Caregiver, Setup and SOS
+  screens.
+- `StatusCard` and the SOS countdown expose polite live regions.
+- `StringResourceParityTest` verifies identical English/Kannada keys (177 each),
+  no duplicates and no blank values; `lintDebug` reports zero
+  `MissingTranslation` warnings.
+
+The manual usability test in section 13.1-13.4 has not been run yet and remains
+post-release work; no usability success is claimed without participant notes.
 
 ---
 

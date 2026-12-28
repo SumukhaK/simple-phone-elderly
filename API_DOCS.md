@@ -205,9 +205,79 @@ Defaults: 1 hour, 15 minutes, 3 hours.
 Minimal host app. Shows health, reasons, FGS state and last check-in time.
 Has "Start hourly check-in" and "Stop" buttons that call `HourlyManager`.
 
+## Simple Phone modules (`develop` branch)
+
+The `develop` branch adds the Simple Phone app on top of the SDK. The SDK
+public API above is unchanged; `hourly-sdk` exposes `:core` as an `api`
+dependency so `dev.sumukh.hourly.core.Health` is available to consumers.
+
+### Module `simple-phone-core` (`dev.sumukh.simplephone.core`)
+
+Pure Kotlin/JVM domain. No Android framework types.
+
+- `ProtectionState` (`PROTECTED`, `DEGRADED`, `UNKNOWN`, `UNSUPPORTED`) and
+  `ProtectionSnapshot`.
+- `ProtectionStateMapper.map(health, reasons, lastCheckInAt, nextExpectedAt,
+  foregroundServiceRunning, observedAt)` and the `ProtectionState` overload;
+  `statusCopy(state)` returns parent and caregiver copy. The mapper never
+  upgrades a state: `PROTECTED` requires `Health.PROTECTED` and an empty reason
+  list.
+- `AlertPolicy.evaluate(previous, current, lastAlert, now, cooldownMinutes,
+  notifyOnRecovery)`, `forSos(now)`, `forTest(now)`; `AlertKind` includes
+  `DEGRADED`, `UNKNOWN`, `MISSED_CHECK_IN`, `SOS`, `TEST` and `RECOVERY`.
+- `SosStateMachine` (`start`, `tick`, `cancel`, `onCallStarted`, `onCallFailed`,
+  `onSmsSent`, `onCompleted`, `onFailed`, `resume`, `isInProgress`,
+  `isTerminal`, `isTestMode`, `shouldDispatch`); `COUNTDOWN_SECONDS = 5`.
+- `SetupValidator` (`validateContact`, `validateContacts`, `validateAllowedApps`,
+  `validatePin`, `validateObserverUrl`, `validateEmergencyNumber`,
+  `validateLanguageTag`); limits: 5 contacts, 6 allowed apps, 4-6 digit PIN.
+- `CheckInPolicy` (`isDue`, `manualCheckInSource`, `deliveryStatus`).
+- `PinHasher` / `Pbkdf2PinHasher` and `PinHash`.
+- `ContactUseCases` (`contacts`, `add`, `remove`, `replaceAll`) with
+  `ContactResult`.
+- `SetupFlow` (`steps`, `next`, `previous`, `progress`, `total`).
+- `PlatformFallbackPolicy` and `PlatformIntentFactory` for call/SMS fallback
+  intent specs.
+- Repository interfaces: `SettingsRepository`, `ContactRepository`,
+  `SentMessageRepository`, `SosSessionRepository`, `SetupStateRepository`,
+  `AllowedAppRepository`, `CheckInRepository`, `AlertRepository`,
+  `HealthEventRepository`.
+- Gateway interfaces: `EngineGateway`, `CallGateway`, `SmsGateway`,
+  `ContactsGateway`, `LocationGateway`, `AppLauncher`, `PermissionGateway`,
+  `RoleGateway`, `NotificationAlertSender`, `SmsAlertSender`.
+- Models: `Contact`, `SentMessage`, `AllowedApp`, `CaregiverSettings`,
+  `CheckInSource`, `CheckInRecord`, `SosState`, `SosPhase`, `SosSession`,
+  `AlertEvent`, `AlertDecision`, `SetupStep`, `SetupState`, `OemStep`,
+  `DeviceProfile`, `HealthEvent`, `ReasonCopy`, `FixAction`, `StatusCopy`.
+
+### Module `simple-phone` (`dev.sumukh.simplephone`)
+
+Android app (`minSdk 26`, `targetSdk 37`, `compileSdk 37`).
+
+- `MainActivity` and `SimplePhoneApp` host `SimplePhoneNavHost` with the flat
+  `Screen` / `FlatNavigator` model.
+- `AppContainer` wires repositories, gateways and `AlertDispatcher`.
+- Data layer: `SettingsStore` and `LocalStore` (DataStore Preferences +
+  `kotlinx.serialization` JSON), repository implementations, and platform
+  gateways (`HourlyManagerAdapter`, `AndroidCallGateway`, `AndroidSmsGateway`,
+  `AndroidContactsGateway`, `AndroidLocationGateway`, `AndroidAppLauncher`,
+  `AndroidPermissionGateway`, `AndroidRoleGateway`,
+  `AndroidNotificationAlertSender`, `AndroidSmsAlertSender`).
+- `AlertDispatcher` evaluates health transitions, sends notifications and
+  optional SMS, and persists `AlertEvent` only when `decision.shouldNotify`.
+- ViewModels and screens: Home, Health details, Call Family, Messages,
+  Compose message, Emergency, SOS, Check-in, Apps, Caregiver PIN/home/
+  permissions/contacts/apps/alerts/test SOS/stop check-in, and Setup.
+- `SetupViewModel` runs the nine-step wizard (`SetupStep` entries) with
+  `SetupStepValidator` validation and persistence.
+
 ## Tests (`core/src/test`)
 
-`StrategyContractTest` — immutable contract tests for `Strategy`: alarm and boot
+`StrategyContractTest` - immutable contract tests for `Strategy`: alarm and boot
 layers present, WorkManager needs a positive interval, FGS only when allowed,
 boot restrictions respected, never PROTECTED on loss of protection, unsupported
 API levels reported.
+
+`simple-phone-core` and `simple-phone` add JVM unit tests for the domain,
+repositories, ViewModels, `AlertDispatcher`, theme contrast and string parity,
+plus Compose instrumented tests for every screen on API 34-37.
