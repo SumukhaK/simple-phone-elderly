@@ -2,16 +2,20 @@ package dev.sumukh.simplephone.ui.setup
 
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.test.assertHeightIsAtLeast
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.unit.Density
+import androidx.compose.ui.unit.dp
 import androidx.test.ext.junit.runners.AndroidJUnit4
+import dev.sumukh.simplephone.core.AppPermission
 import dev.sumukh.simplephone.core.ProtectionState
 import dev.sumukh.simplephone.core.ProtectionStateMapper
 import dev.sumukh.simplephone.core.SetupStep
+import dev.sumukh.simplephone.ui.caregiver.PermissionCheckItem
 import dev.sumukh.simplephone.ui.home.HomeUiState
 import dev.sumukh.simplephone.ui.theme.SimplePhoneTheme
 import org.junit.Assert.assertEquals
@@ -128,5 +132,33 @@ class SetupScreenTest {
         }
         composeRule.onNodeWithText("Welcome to Simple Phone").assertExists()
         composeRule.onNodeWithText("Next").assertExists()
+    }
+
+    @Test
+    fun permissionsStepSupports200PercentFontScale() {
+        val permissionsState =
+            state(step = SetupStep.PERMISSIONS).copy(
+                permissions = listOf(PermissionCheckItem(AppPermission.NOTIFICATIONS, granted = false)),
+            )
+        composeRule.setContent {
+            val density = LocalDensity.current
+            CompositionLocalProvider(LocalDensity provides Density(density.density, fontScale = 2.0f)) {
+                SimplePhoneTheme {
+                    SetupScreen(uiState = permissionsState, onIntent = {}, onDone = {})
+                }
+            }
+        }
+        composeRule.onNodeWithText("Allow Simple Phone to work").assertExists()
+        composeRule.onNodeWithText("Allow").assertExists()
+    }
+
+    @Test
+    fun nextButtonMeets72dpTarget() {
+        composeRule.setContent {
+            SimplePhoneTheme {
+                SetupScreen(uiState = state(), onIntent = {}, onDone = {})
+            }
+        }
+        composeRule.onNodeWithText("Next").assertHeightIsAtLeast(72.dp)
     }
 }

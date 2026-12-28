@@ -5,6 +5,9 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.semantics.LiveRegionMode
+import androidx.compose.ui.semantics.SemanticsProperties
+import androidx.compose.ui.test.SemanticsMatcher
 import androidx.compose.ui.test.assertHeightIsAtLeast
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.junit4.createComposeRule
@@ -131,5 +134,17 @@ class HomeScreenTest {
         }
         composeRule.onNodeWithContentDescription("Call Family. Opens your favourite contacts.").performClick()
         assertEquals(Screen.CallFamily, navigated)
+    }
+
+    @Test
+    fun statusCardIsPoliteLiveRegion() {
+        composeRule.setContent {
+            SimplePhoneTheme {
+                HomeScreen(uiState = stateFor(ProtectionState.PROTECTED), onIntent = {}, onNavigate = {})
+            }
+        }
+        composeRule
+            .onNode(SemanticsMatcher.expectValue(SemanticsProperties.LiveRegion, LiveRegionMode.Polite))
+            .assertExists()
     }
 }
