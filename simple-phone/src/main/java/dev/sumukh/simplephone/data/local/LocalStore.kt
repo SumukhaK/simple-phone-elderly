@@ -1,0 +1,77 @@
+package dev.sumukh.simplephone.data.local
+
+import androidx.datastore.core.DataStore
+import androidx.datastore.preferences.core.Preferences
+import androidx.datastore.preferences.core.edit
+import androidx.datastore.preferences.core.stringPreferencesKey
+import dev.sumukh.simplephone.core.AlertEvent
+import dev.sumukh.simplephone.core.AllowedApp
+import dev.sumukh.simplephone.core.CheckInRecord
+import dev.sumukh.simplephone.core.Contact
+import dev.sumukh.simplephone.core.HealthEvent
+import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.map
+import kotlinx.serialization.decodeFromString
+import kotlinx.serialization.encodeToString
+import kotlinx.serialization.json.Json
+
+/** DataStore Preferences store with JSON strings for local collections. */
+class LocalStore(
+    private val dataStore: DataStore<Preferences>,
+    private val json: Json = Json { ignoreUnknownKeys = true },
+) {
+    val contacts: Flow<List<Contact>> = dataStore.data.map { decode(it[KEY_CONTACTS]) }
+
+    val allowedApps: Flow<List<AllowedApp>> = dataStore.data.map { decode(it[KEY_ALLOWED_APPS]) }
+
+    val checkIns: Flow<List<CheckInRecord>> = dataStore.data.map { decode(it[KEY_CHECK_INS]) }
+
+    val alertEvents: Flow<List<AlertEvent>> = dataStore.data.map { decode(it[KEY_ALERT_EVENTS]) }
+
+    val healthEvents: Flow<List<HealthEvent>> = dataStore.data.map { decode(it[KEY_HEALTH_EVENTS]) }
+
+    suspend fun updateContacts(transform: (List<Contact>) -> List<Contact>) {
+        dataStore.edit { prefs ->
+            prefs[KEY_CONTACTS] = json.encodeToString(transform(decode(prefs[KEY_CONTACTS])))
+        }
+    }
+
+    suspend fun updateAllowedApps(transform: (List<AllowedApp>) -> List<AllowedApp>) {
+        dataStore.edit { prefs ->
+            prefs[KEY_ALLOWED_APPS] = json.encodeToString(transform(decode(prefs[KEY_ALLOWED_APPS])))
+        }
+    }
+
+    suspend fun updateCheckIns(transform: (List<CheckInRecord>) -> List<CheckInRecord>) {
+        dataStore.edit { prefs ->
+            prefs[KEY_CHECK_INS] = json.encodeToString(transform(decode(prefs[KEY_CHECK_INS])))
+        }
+    }
+
+    suspend fun updateAlertEvents(transform: (List<AlertEvent>) -> List<AlertEvent>) {
+        dataStore.edit { prefs ->
+            prefs[KEY_ALERT_EVENTS] = json.encodeToString(transform(decode(prefs[KEY_ALERT_EVENTS])))
+        }
+    }
+
+    suspend fun updateHealthEvents(transform: (List<HealthEvent>) -> List<HealthEvent>) {
+        dataStore.edit { prefs ->
+            prefs[KEY_HEALTH_EVENTS] = json.encodeToString(transform(decode(prefs[KEY_HEALTH_EVENTS])))
+        }
+    }
+
+    private inline fun <reified T> decode(raw: String?): List<T> =
+        if (raw.isNullOrBlank()) {
+            emptyList()
+        } else {
+            runCatching { json.decodeFromString<List<T>>(raw) }.getOrDefault(emptyList())
+        }
+
+    companion object {
+        private val KEY_CONTACTS = stringPreferencesKey("contacts")
+        private val KEY_ALLOWED_APPS = stringPreferencesKey("allowedApps")
+        private val KEY_CHECK_INS = stringPreferencesKey("checkIns")
+        private val KEY_ALERT_EVENTS = stringPreferencesKey("alertEvents")
+        private val KEY_HEALTH_EVENTS = stringPreferencesKey("healthEvents")
+    }
+}
