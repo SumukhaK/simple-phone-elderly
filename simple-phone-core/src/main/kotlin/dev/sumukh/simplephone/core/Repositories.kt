@@ -36,6 +36,13 @@ interface SentMessageRepository {
     suspend fun add(message: SentMessage)
 }
 
+/** Persisted SOS session for process-death resume. */
+interface SosSessionRepository {
+    val session: Flow<SosSession?>
+
+    suspend fun set(session: SosSession?)
+}
+
 /** Caregiver-approved apps. */
 interface AllowedAppRepository {
     val allowedApps: Flow<List<AllowedApp>>

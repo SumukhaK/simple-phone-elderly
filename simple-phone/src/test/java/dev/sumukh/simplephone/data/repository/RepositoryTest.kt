@@ -14,6 +14,8 @@ import dev.sumukh.simplephone.core.Contact
 import dev.sumukh.simplephone.core.HealthEvent
 import dev.sumukh.simplephone.core.ProtectionState
 import dev.sumukh.simplephone.core.SentMessage
+import dev.sumukh.simplephone.core.SosPhase
+import dev.sumukh.simplephone.core.SosSession
 import dev.sumukh.simplephone.data.local.LocalStore
 import dev.sumukh.simplephone.data.local.SettingsStore
 import kotlinx.coroutines.CoroutineScope
@@ -141,6 +143,18 @@ class RepositoryTest {
                 )
             repository.add(message)
             assertEquals(listOf(message), repository.messages.first())
+        }
+
+    @Test
+    fun sosSessionRepositorySetsAndClears() =
+        runBlocking {
+            val repository = SosSessionRepositoryImpl(localStore)
+            assertNull(repository.session.first())
+            val session = SosSession(startedAt = 100L, phase = SosPhase.COUNTDOWN, secondsRemaining = 4)
+            repository.set(session)
+            assertEquals(session, repository.session.first())
+            repository.set(null)
+            assertNull(repository.session.first())
         }
 
     @Test

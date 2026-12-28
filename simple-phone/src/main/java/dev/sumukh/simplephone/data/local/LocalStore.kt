@@ -10,6 +10,7 @@ import dev.sumukh.simplephone.core.CheckInRecord
 import dev.sumukh.simplephone.core.Contact
 import dev.sumukh.simplephone.core.HealthEvent
 import dev.sumukh.simplephone.core.SentMessage
+import dev.sumukh.simplephone.core.SosSession
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.map
 import kotlinx.serialization.decodeFromString
@@ -32,6 +33,8 @@ class LocalStore(
     val healthEvents: Flow<List<HealthEvent>> = dataStore.data.map { decode(it[KEY_HEALTH_EVENTS]) }
 
     val sentMessages: Flow<List<SentMessage>> = dataStore.data.map { decode(it[KEY_SENT_MESSAGES]) }
+
+    val sosSession: Flow<SosSession?> = dataStore.data.map { prefs -> decodeSingle(prefs[KEY_SOS_SESSION]) }
 
     suspend fun updateContacts(transform: (List<Contact>) -> List<Contact>) {
         dataStore.edit { prefs ->
@@ -69,11 +72,28 @@ class LocalStore(
         }
     }
 
+    suspend fun setSosSession(session: SosSession?) {
+        dataStore.edit { prefs ->
+            if (session == null) {
+                prefs.remove(KEY_SOS_SESSION)
+            } else {
+                prefs[KEY_SOS_SESSION] = json.encodeToString(session)
+            }
+        }
+    }
+
     private inline fun <reified T> decode(raw: String?): List<T> =
         if (raw.isNullOrBlank()) {
             emptyList()
         } else {
             runCatching { json.decodeFromString<List<T>>(raw) }.getOrDefault(emptyList())
+        }
+
+    private inline fun <reified T> decodeSingle(raw: String?): T? =
+        if (raw.isNullOrBlank()) {
+            null
+        } else {
+            runCatching { json.decodeFromString<T>(raw) }.getOrNull()
         }
 
     companion object {
@@ -83,5 +103,6 @@ class LocalStore(
         private val KEY_ALERT_EVENTS = stringPreferencesKey("alertEvents")
         private val KEY_HEALTH_EVENTS = stringPreferencesKey("healthEvents")
         private val KEY_SENT_MESSAGES = stringPreferencesKey("sentMessages")
+        private val KEY_SOS_SESSION = stringPreferencesKey("sosSession")
     }
 }
