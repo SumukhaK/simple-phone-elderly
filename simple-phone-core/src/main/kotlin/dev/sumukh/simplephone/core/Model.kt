@@ -115,6 +115,7 @@ enum class AlertKind {
     MISSED_CHECK_IN,
     SOS,
     TEST,
+    RECOVERY,
 }
 
 /** A persisted caregiver alert decision/delivery attempt. */
