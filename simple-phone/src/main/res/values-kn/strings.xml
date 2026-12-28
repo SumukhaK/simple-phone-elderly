@@ -168,4 +168,13 @@
     <string name="setup_exit_title">ಸೆಟಪ್ ನಿರ್ಗಮಿಸಬೇಕೇ?</string>
     <string name="setup_exit_body">ನೀವು ನಂತರ ಸೆಟಪ್ ಪೂರ್ಣಗೊಳಿಸಬಹುದು.</string>
     <string name="setup_exit_confirm">ಸೆಟಪ್ ನಿರ್ಗಮಿಸಿ</string>
+    <string name="caregiver_alerts_explanation">ರಕ್ಷಣೆಗೆ ಗಮನ ಬೇಕಾದಾಗ ಎಚ್ಚರಿಕೆಗಳನ್ನು ಕಳುಹಿಸಲಾಗುತ್ತದೆ. SMS ಐಚ್ಛಿಕ.</string>
+    <string name="observer_url_label">ವೀಕ್ಷಕ URL</string>
+    <string name="caregiver_sms_label">SMS ಮೂಲಕ ಆರೈಕೆದಾರರ ಎಚ್ಚರಿಕೆಗಳನ್ನು ಕಳುಹಿಸಿ</string>
+    <string name="caregiver_phone_label">ಆರೈಕೆದಾರರ ಫೋನ್ ಸಂಖ್ಯೆ</string>
+    <string name="alert_cooldown_label">ಎಚ್ಚರಿಕೆ ಕೂಲ್‌ಡೌನ್ (ನಿಮಿಷಗಳು)</string>
+    <string name="save">ಉಳಿಸಿ</string>
+    <string name="saved">ಉಳಿಸಲಾಗಿದೆ</string>
+    <string name="test_alert_sent">ಪರೀಕ್ಷಾ ಎಚ್ಚರಿಕೆ ಕಳುಹಿಸಲಾಗಿದೆ</string>
+    <string name="test_alert_failed">ಪರೀಕ್ಷಾ ಎಚ್ಚರಿಕೆಯನ್ನು ತಲುಪಿಸಲಾಗಲಿಲ್ಲ</string>
 </resources>
