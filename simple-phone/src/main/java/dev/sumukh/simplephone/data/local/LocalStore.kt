@@ -9,6 +9,7 @@ import dev.sumukh.simplephone.core.AllowedApp
 import dev.sumukh.simplephone.core.CheckInRecord
 import dev.sumukh.simplephone.core.Contact
 import dev.sumukh.simplephone.core.HealthEvent
+import dev.sumukh.simplephone.core.SentMessage
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.map
 import kotlinx.serialization.decodeFromString
@@ -29,6 +30,8 @@ class LocalStore(
     val alertEvents: Flow<List<AlertEvent>> = dataStore.data.map { decode(it[KEY_ALERT_EVENTS]) }
 
     val healthEvents: Flow<List<HealthEvent>> = dataStore.data.map { decode(it[KEY_HEALTH_EVENTS]) }
+
+    val sentMessages: Flow<List<SentMessage>> = dataStore.data.map { decode(it[KEY_SENT_MESSAGES]) }
 
     suspend fun updateContacts(transform: (List<Contact>) -> List<Contact>) {
         dataStore.edit { prefs ->
@@ -60,6 +63,12 @@ class LocalStore(
         }
     }
 
+    suspend fun updateSentMessages(transform: (List<SentMessage>) -> List<SentMessage>) {
+        dataStore.edit { prefs ->
+            prefs[KEY_SENT_MESSAGES] = json.encodeToString(transform(decode(prefs[KEY_SENT_MESSAGES])))
+        }
+    }
+
     private inline fun <reified T> decode(raw: String?): List<T> =
         if (raw.isNullOrBlank()) {
             emptyList()
@@ -73,5 +82,6 @@ class LocalStore(
         private val KEY_CHECK_INS = stringPreferencesKey("checkIns")
         private val KEY_ALERT_EVENTS = stringPreferencesKey("alertEvents")
         private val KEY_HEALTH_EVENTS = stringPreferencesKey("healthEvents")
+        private val KEY_SENT_MESSAGES = stringPreferencesKey("sentMessages")
     }
 }

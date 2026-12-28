@@ -33,6 +33,18 @@ data class Contact(
     val priority: Int = 0,
 )
 
+/** A locally stored record of a sent SMS. */
+@Serializable
+data class SentMessage(
+    val id: Long = 0L,
+    val at: Long,
+    val contactId: String,
+    val contactName: String,
+    val phoneNumber: String,
+    val body: String,
+    val deliveredDirectly: Boolean,
+)
+
 /** A caregiver-approved app shown on the Apps screen. */
 @Serializable
 data class AllowedApp(
