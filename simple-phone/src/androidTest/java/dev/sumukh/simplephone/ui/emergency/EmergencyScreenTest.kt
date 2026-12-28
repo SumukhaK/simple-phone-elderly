@@ -4,6 +4,7 @@ import androidx.compose.ui.test.assertHeightIsAtLeast
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onAllNodesWithText
+import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.unit.dp
@@ -75,7 +76,7 @@ class EmergencyScreenTest {
         composeRule.onNodeWithText("Call emergency number?").assertIsDisplayed()
         composeRule.onNodeWithText("This will call the emergency services. Number: 112").assertIsDisplayed()
         composeRule.onAllNodesWithText("Call 112")[1].assertIsDisplayed()
-        composeRule.onNodeWithText("Cancel").assertIsDisplayed()
+        composeRule.onNodeWithTag("emergency_cancel_dialog").assertIsDisplayed()
     }
 
     @Test
@@ -107,7 +108,7 @@ class EmergencyScreenTest {
                 )
             }
         }
-        composeRule.onNodeWithText("Cancel").performClick()
+        composeRule.onNodeWithTag("emergency_cancel_dialog").performClick()
         assertEquals(EmergencyIntent.Cancel, intents.single())
         assertTrue(backed)
     }

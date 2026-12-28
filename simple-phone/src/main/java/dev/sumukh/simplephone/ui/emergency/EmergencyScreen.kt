@@ -28,6 +28,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.liveRegion
@@ -151,7 +152,8 @@ private fun EmergencyConfirmationDialog(
                 modifier =
                     Modifier
                         .heightIn(min = SimplePhoneDimens.secondaryButtonHeight)
-                        .focusRequester(cancelFocus),
+                        .focusRequester(cancelFocus)
+                        .testTag("emergency_cancel_dialog"),
             ) {
                 Text(text = stringResource(R.string.cancel))
             }
