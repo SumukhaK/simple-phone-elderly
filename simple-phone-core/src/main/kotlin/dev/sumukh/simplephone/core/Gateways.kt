@@ -47,6 +47,8 @@ interface EngineGateway {
 /** Places a phone call, falling back to the dialer when permission is missing. */
 interface CallGateway {
     fun call(phoneNumber: String): PlatformActionResult
+
+    fun callMode(): CallMode
 }
 
 /** Sends an SMS, falling back to the SMS compose intent when permission is missing. */

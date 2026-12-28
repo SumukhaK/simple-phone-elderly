@@ -34,4 +34,17 @@
     <string name="hint_check_in">ನೀವು ಚೆನ್ನಾಗಿದ್ದೀರಿ ಎಂದು ಕುಟುಂಬಕ್ಕೆ ತಿಳಿಸುತ್ತದೆ.</string>
     <string name="hint_apps">ನಿಮ್ಮ ಅನುಮತಿಸಿದ ಅಪ್ಲಿಕೇಶನ್‌ಗಳನ್ನು ತೆರೆಯುತ್ತದೆ.</string>
     <string name="hint_caregiver">ನಿಮ್ಮ PIN ನಂತರ ಆರೈಕೆದಾರರ ಸೆಟ್ಟಿಂಗ್‌ಗಳನ್ನು ತೆರೆಯುತ್ತದೆ.</string>
+    <string name="call">ಕರೆ</string>
+    <string name="open_dialer">ಡಯಲರ್ ತೆರೆಯಿರಿ</string>
+    <string name="call_contact_semantics">%1$s ಅವರಿಗೆ %2$s ನಲ್ಲಿ ಕರೆ ಮಾಡಿ</string>
+    <string name="remove_contact">ತೆಗೆದುಹಾಕಿ</string>
+    <string name="remove_contact_title">%1$s ಅವರನ್ನು ತೆಗೆದುಹಾಕಬೇಕೇ?</string>
+    <string name="remove_contact_body">ಈ ಸಂಪರ್ಕವನ್ನು ಕುಟುಂಬಕ್ಕೆ ಕರೆ ಪಟ್ಟಿಯಿಂದ ತೆಗೆದುಹಾಕಲಾಗುತ್ತದೆ.</string>
+    <string name="add_contact">ಸಂಪರ್ಕ ಸೇರಿಸಿ</string>
+    <string name="contact_name">ಹೆಸರು</string>
+    <string name="contact_phone">ದೂರವಾಣಿ ಸಂಖ್ಯೆ</string>
+    <string name="emergency_contact">ತುರ್ತು ಸಂಪರ್ಕ</string>
+    <string name="no_contacts">ಇನ್ನೂ ಸಂಪರ್ಕಗಳಿಲ್ಲ. ಸಂಪರ್ಕಗಳನ್ನು ಸೇರಿಸಲು ನಿಮ್ಮ ಆರೈಕೆದಾರರನ್ನು ಕೇಳಿ.</string>
+    <string name="cancel">ರದ್ದುಮಾಡಿ</string>
+    <string name="dismiss">ತಿರಸ್ಕರಿಸಿ</string>
 </resources>

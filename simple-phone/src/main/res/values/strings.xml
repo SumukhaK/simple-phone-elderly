@@ -34,4 +34,17 @@
     <string name="hint_check_in">Tells your family you are okay.</string>
     <string name="hint_apps">Opens your allowed apps.</string>
     <string name="hint_caregiver">Opens caregiver settings after your PIN.</string>
+    <string name="call">Call</string>
+    <string name="open_dialer">Open dialer</string>
+    <string name="call_contact_semantics">Call %1$s at %2$s</string>
+    <string name="remove_contact">Remove</string>
+    <string name="remove_contact_title">Remove %1$s?</string>
+    <string name="remove_contact_body">This contact will be removed from Call Family.</string>
+    <string name="add_contact">Add contact</string>
+    <string name="contact_name">Name</string>
+    <string name="contact_phone">Phone number</string>
+    <string name="emergency_contact">Emergency contact</string>
+    <string name="no_contacts">No contacts yet. Ask your caregiver to add contacts.</string>
+    <string name="cancel">Cancel</string>
+    <string name="dismiss">Dismiss</string>
 </resources>

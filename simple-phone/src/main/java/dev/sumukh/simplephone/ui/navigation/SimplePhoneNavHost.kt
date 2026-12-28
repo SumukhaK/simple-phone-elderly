@@ -23,6 +23,8 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import dev.sumukh.simplephone.R
 import dev.sumukh.simplephone.di.AppContainer
+import dev.sumukh.simplephone.ui.contacts.CallFamilyScreen
+import dev.sumukh.simplephone.ui.contacts.ContactsViewModel
 import dev.sumukh.simplephone.ui.health.HealthDetailsScreen
 import dev.sumukh.simplephone.ui.home.HomeScreen
 import dev.sumukh.simplephone.ui.home.HomeViewModel
@@ -35,6 +37,8 @@ fun SimplePhoneNavHost(container: AppContainer) {
     val pressHomeMessage = stringResource(R.string.press_home)
     val homeViewModel: HomeViewModel = viewModel(factory = HomeViewModel.factory(container))
     val homeState by homeViewModel.uiState.collectAsStateWithLifecycle()
+    val contactsViewModel: ContactsViewModel = viewModel(factory = ContactsViewModel.factory(container))
+    val contactsState by contactsViewModel.uiState.collectAsStateWithLifecycle()
     BackHandler {
         val next = navigator.back()
         if (next != null) {
@@ -54,6 +58,12 @@ fun SimplePhoneNavHost(container: AppContainer) {
             HealthDetailsScreen(
                 uiState = homeState,
                 onIntent = homeViewModel::onIntent,
+                onBack = { navigator.back()?.let { navigator = it } },
+            )
+        Screen.CallFamily ->
+            CallFamilyScreen(
+                uiState = contactsState,
+                onIntent = contactsViewModel::onIntent,
                 onBack = { navigator.back()?.let { navigator = it } },
             )
         else ->

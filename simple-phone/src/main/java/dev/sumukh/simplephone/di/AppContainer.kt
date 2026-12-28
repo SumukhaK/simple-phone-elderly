@@ -12,6 +12,7 @@ import dev.sumukh.simplephone.core.AppLauncher
 import dev.sumukh.simplephone.core.CallGateway
 import dev.sumukh.simplephone.core.CheckInRepository
 import dev.sumukh.simplephone.core.ContactRepository
+import dev.sumukh.simplephone.core.ContactUseCases
 import dev.sumukh.simplephone.core.ContactsGateway
 import dev.sumukh.simplephone.core.EngineGateway
 import dev.sumukh.simplephone.core.HealthEventRepository
@@ -65,6 +66,7 @@ class AppContainer(
 
     val settingsRepository: SettingsRepository = SettingsRepositoryImpl(settingsStore)
     val contactRepository: ContactRepository = ContactRepositoryImpl(localStore)
+    val contactUseCases: ContactUseCases = ContactUseCases(contactRepository)
     val allowedAppRepository: AllowedAppRepository = AllowedAppRepositoryImpl(localStore)
     val checkInRepository: CheckInRepository = CheckInRepositoryImpl(localStore)
     val alertRepository: AlertRepository = AlertRepositoryImpl(localStore)
