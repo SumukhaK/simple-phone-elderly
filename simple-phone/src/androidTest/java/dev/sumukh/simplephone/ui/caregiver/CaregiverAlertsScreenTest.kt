@@ -1,10 +1,12 @@
 package dev.sumukh.simplephone.ui.caregiver
 
+import androidx.compose.ui.test.assertHeightIsAtLeast
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
+import androidx.compose.ui.unit.dp
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import dev.sumukh.simplephone.ui.theme.SimplePhoneTheme
 import org.junit.Assert.assertEquals
@@ -89,5 +91,16 @@ class CaregiverAlertsScreenTest {
             }
         }
         composeRule.onNodeWithText("Test alert could not be delivered").performScrollTo().assertIsDisplayed()
+    }
+
+    @Test
+    fun saveAndTestAlertButtonsMeet64dpTarget() {
+        composeRule.setContent {
+            SimplePhoneTheme {
+                CaregiverAlertsScreen(uiState = state(), onIntent = {}, onBack = {})
+            }
+        }
+        composeRule.onNodeWithText("Save").assertHeightIsAtLeast(64.dp)
+        composeRule.onNodeWithText("Test alert").assertHeightIsAtLeast(64.dp)
     }
 }

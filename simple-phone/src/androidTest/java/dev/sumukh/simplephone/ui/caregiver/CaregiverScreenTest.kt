@@ -1,5 +1,7 @@
 package dev.sumukh.simplephone.ui.caregiver
 
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.test.assertHeightIsAtLeast
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.junit4.createComposeRule
@@ -8,6 +10,7 @@ import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
+import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.dp
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import dev.sumukh.simplephone.core.AppPermission
@@ -190,5 +193,31 @@ class CaregiverScreenTest {
         }
         composeRule.onNodeWithTag("caregiver_nav_Contacts").performScrollTo().performClick()
         assertTrue(navigated == dev.sumukh.simplephone.ui.navigation.Screen.CaregiverContacts)
+    }
+
+    @Test
+    fun caregiverHomeSupports200PercentFontScale() {
+        composeRule.setContent {
+            val density = LocalDensity.current
+            CompositionLocalProvider(LocalDensity provides Density(density.density, fontScale = 2.0f)) {
+                SimplePhoneTheme {
+                    CaregiverHomeScreen(uiState = state(locked = false), onIntent = {}, onNavigate = {}, onBack = {})
+                }
+            }
+        }
+        composeRule.onNodeWithText("Permissions").assertExists()
+        composeRule.onNodeWithText("Contacts").assertExists()
+        composeRule.onNodeWithText("Stop check-in").assertExists()
+    }
+
+    @Test
+    fun caregiverHomeButtonsMeet64dpTarget() {
+        composeRule.setContent {
+            SimplePhoneTheme {
+                CaregiverHomeScreen(uiState = state(locked = false), onIntent = {}, onNavigate = {}, onBack = {})
+            }
+        }
+        composeRule.onNodeWithText("Contacts").assertHeightIsAtLeast(64.dp)
+        composeRule.onNodeWithText("Stop check-in").assertHeightIsAtLeast(64.dp)
     }
 }
