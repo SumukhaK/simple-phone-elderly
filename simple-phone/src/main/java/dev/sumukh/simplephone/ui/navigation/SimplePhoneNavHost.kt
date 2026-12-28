@@ -23,6 +23,9 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import dev.sumukh.simplephone.R
 import dev.sumukh.simplephone.di.AppContainer
+import dev.sumukh.simplephone.ui.apps.AppsScreen
+import dev.sumukh.simplephone.ui.apps.AppsUiState
+import dev.sumukh.simplephone.ui.apps.AppsViewModel
 import dev.sumukh.simplephone.ui.checkin.CheckInIntent
 import dev.sumukh.simplephone.ui.checkin.CheckInScreen
 import dev.sumukh.simplephone.ui.checkin.CheckInUiState
@@ -60,6 +63,8 @@ private data class ScreenHost(
     val sosViewModel: SosViewModel,
     val checkInState: CheckInUiState,
     val checkInViewModel: CheckInViewModel,
+    val appsState: AppsUiState,
+    val appsViewModel: AppsViewModel,
     val onNavigate: (Screen) -> Unit,
     val onBack: () -> Unit,
 )
@@ -81,6 +86,8 @@ fun SimplePhoneNavHost(container: AppContainer) {
     val sosState by sosViewModel.uiState.collectAsStateWithLifecycle()
     val checkInViewModel: CheckInViewModel = viewModel(factory = CheckInViewModel.factory(container))
     val checkInState by checkInViewModel.uiState.collectAsStateWithLifecycle()
+    val appsViewModel: AppsViewModel = viewModel(factory = AppsViewModel.factory(container))
+    val appsState by appsViewModel.uiState.collectAsStateWithLifecycle()
     BackHandler {
         val next = navigator.back()
         if (next != null) {
@@ -103,6 +110,8 @@ fun SimplePhoneNavHost(container: AppContainer) {
             sosViewModel = sosViewModel,
             checkInState = checkInState,
             checkInViewModel = checkInViewModel,
+            appsState = appsState,
+            appsViewModel = appsViewModel,
             onNavigate = { screen -> navigator = navigator.navigateTo(screen) },
             onBack = { navigator.back()?.let { navigator = it } },
         )
@@ -175,6 +184,12 @@ private fun ScreenContent(
                     host.homeViewModel.refresh()
                     host.onBack()
                 },
+            )
+        Screen.Apps ->
+            AppsScreen(
+                uiState = host.appsState,
+                onIntent = host.appsViewModel::onIntent,
+                onBack = host.onBack,
             )
         else -> PlaceholderScreen(titleRes = screen.titleRes(), onBack = host.onBack)
     }

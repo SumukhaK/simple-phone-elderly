@@ -100,4 +100,12 @@
     <string name="checking_in">Checking in...</string>
     <string name="checked_in_title">✓ Checked in</string>
     <string name="checked_in_at">You checked in at %1$s.</string>
+    <string name="open_app_semantics">Open %1$s</string>
+    <string name="remove_app">Remove</string>
+    <string name="remove_app_title">Remove %1$s?</string>
+    <string name="remove_app_body">This app will be removed from the approved list.</string>
+    <string name="add_apps_title">Add apps</string>
+    <string name="max_apps_reached">At most 6 apps can be added.</string>
+    <string name="add_app">Add</string>
+    <string name="no_apps">No apps yet. Ask your caregiver to add apps.</string>
 </resources>
