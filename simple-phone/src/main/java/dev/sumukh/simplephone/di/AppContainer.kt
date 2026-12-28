@@ -18,6 +18,7 @@ import dev.sumukh.simplephone.core.EngineGateway
 import dev.sumukh.simplephone.core.HealthEventRepository
 import dev.sumukh.simplephone.core.LocationGateway
 import dev.sumukh.simplephone.core.NotificationAlertSender
+import dev.sumukh.simplephone.core.PermissionGateway
 import dev.sumukh.simplephone.core.SentMessageRepository
 import dev.sumukh.simplephone.core.SettingsRepository
 import dev.sumukh.simplephone.core.SmsAlertSender
@@ -30,6 +31,7 @@ import dev.sumukh.simplephone.data.platform.AndroidCallGateway
 import dev.sumukh.simplephone.data.platform.AndroidContactsGateway
 import dev.sumukh.simplephone.data.platform.AndroidLocationGateway
 import dev.sumukh.simplephone.data.platform.AndroidNotificationAlertSender
+import dev.sumukh.simplephone.data.platform.AndroidPermissionGateway
 import dev.sumukh.simplephone.data.platform.AndroidSmsAlertSender
 import dev.sumukh.simplephone.data.platform.AndroidSmsGateway
 import dev.sumukh.simplephone.data.platform.HourlyManagerAdapter
@@ -86,4 +88,5 @@ class AppContainer(
     val appLauncher: AppLauncher = AndroidAppLauncher(appContext)
     val notificationAlertSender: NotificationAlertSender = AndroidNotificationAlertSender(appContext)
     val smsAlertSender: SmsAlertSender = AndroidSmsAlertSender(appContext)
+    val permissionGateway: PermissionGateway = AndroidPermissionGateway(appContext)
 }
