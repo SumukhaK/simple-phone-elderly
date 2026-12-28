@@ -47,4 +47,17 @@
     <string name="no_contacts">No contacts yet. Ask your caregiver to add contacts.</string>
     <string name="cancel">Cancel</string>
     <string name="dismiss">Dismiss</string>
+    <string name="new_message">New message</string>
+    <string name="send">Send</string>
+    <string name="open_messaging_app">Open messaging app</string>
+    <string name="to_label">To:</string>
+    <string name="type_message_placeholder">Type your message...</string>
+    <string name="sms_fallback_note">Your phone will open the messaging app to send.</string>
+    <string name="no_messages">No messages yet. Tap New message to send one.</string>
+    <string name="message_sent">Message sent</string>
+    <string name="opened_messaging_app">Opened your messaging app</string>
+    <string name="choose_recipient">Choose who to message first.</string>
+    <string name="type_message_first">Type a message first.</string>
+    <string name="send_to_semantics">Send to %1$s</string>
+    <string name="conversation_semantics">Message %1$s. %2$s</string>
 </resources>

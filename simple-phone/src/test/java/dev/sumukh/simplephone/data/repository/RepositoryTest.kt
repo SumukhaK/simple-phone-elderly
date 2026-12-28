@@ -13,6 +13,7 @@ import dev.sumukh.simplephone.core.CheckInSource
 import dev.sumukh.simplephone.core.Contact
 import dev.sumukh.simplephone.core.HealthEvent
 import dev.sumukh.simplephone.core.ProtectionState
+import dev.sumukh.simplephone.core.SentMessage
 import dev.sumukh.simplephone.data.local.LocalStore
 import dev.sumukh.simplephone.data.local.SettingsStore
 import kotlinx.coroutines.CoroutineScope
@@ -122,6 +123,24 @@ class RepositoryTest {
             val event = HealthEvent(at = 100L, state = ProtectionState.PROTECTED)
             repository.add(event)
             assertEquals(listOf(event), repository.healthEvents.first())
+        }
+
+    @Test
+    fun sentMessageRepositoryAdds() =
+        runBlocking {
+            val repository = SentMessageRepositoryImpl(localStore)
+            val message =
+                SentMessage(
+                    id = 1L,
+                    at = 100L,
+                    contactId = "1",
+                    contactName = "Meera",
+                    phoneNumber = "+919800000000",
+                    body = "Hello",
+                    deliveredDirectly = true,
+                )
+            repository.add(message)
+            assertEquals(listOf(message), repository.messages.first())
         }
 
     @Test

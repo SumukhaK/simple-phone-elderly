@@ -29,6 +29,13 @@ interface ContactRepository {
     suspend fun remove(id: String)
 }
 
+/** Locally stored sent-message history. No SMS inbox is read. */
+interface SentMessageRepository {
+    val messages: Flow<List<SentMessage>>
+
+    suspend fun add(message: SentMessage)
+}
+
 /** Caregiver-approved apps. */
 interface AllowedAppRepository {
     val allowedApps: Flow<List<AllowedApp>>

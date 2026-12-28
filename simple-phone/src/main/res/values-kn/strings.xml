@@ -47,4 +47,17 @@
     <string name="no_contacts">ಇನ್ನೂ ಸಂಪರ್ಕಗಳಿಲ್ಲ. ಸಂಪರ್ಕಗಳನ್ನು ಸೇರಿಸಲು ನಿಮ್ಮ ಆರೈಕೆದಾರರನ್ನು ಕೇಳಿ.</string>
     <string name="cancel">ರದ್ದುಮಾಡಿ</string>
     <string name="dismiss">ತಿರಸ್ಕರಿಸಿ</string>
+    <string name="new_message">ಹೊಸ ಸಂದೇಶ</string>
+    <string name="send">ಕಳುಹಿಸಿ</string>
+    <string name="open_messaging_app">ಸಂದೇಶ ಅಪ್ಲಿಕೇಶನ್ ತೆರೆಯಿರಿ</string>
+    <string name="to_label">ಇವರಿಗೆ:</string>
+    <string name="type_message_placeholder">ನಿಮ್ಮ ಸಂದೇಶವನ್ನು ಟೈಪ್ ಮಾಡಿ...</string>
+    <string name="sms_fallback_note">ಕಳುಹಿಸಲು ನಿಮ್ಮ ಫೋನ್ ಸಂದೇಶ ಅಪ್ಲಿಕೇಶನ್ ತೆರೆಯುತ್ತದೆ.</string>
+    <string name="no_messages">ಇನ್ನೂ ಸಂದೇಶಗಳಿಲ್ಲ. ಒಂದನ್ನು ಕಳುಹಿಸಲು ಹೊಸ ಸಂದೇಶ ಒತ್ತಿರಿ.</string>
+    <string name="message_sent">ಸಂದೇಶ ಕಳುಹಿಸಲಾಗಿದೆ</string>
+    <string name="opened_messaging_app">ನಿಮ್ಮ ಸಂದೇಶ ಅಪ್ಲಿಕೇಶನ್ ತೆರೆಯಲಾಗಿದೆ</string>
+    <string name="choose_recipient">ಮೊದಲು ಸಂದೇಶ ಕಳುಹಿಸಬೇಕಾದವರನ್ನು ಆಯ್ಕೆಮಾಡಿ.</string>
+    <string name="type_message_first">ಮೊದಲು ಸಂದೇಶವನ್ನು ಟೈಪ್ ಮಾಡಿ.</string>
+    <string name="send_to_semantics">%1$s ಅವರಿಗೆ ಕಳುಹಿಸಿ</string>
+    <string name="conversation_semantics">%1$s ಅವರಿಗೆ ಸಂದೇಶ. %2$s</string>
 </resources>

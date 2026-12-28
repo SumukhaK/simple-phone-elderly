@@ -22,6 +22,8 @@ class AndroidSmsGateway(
     },
     private val smsManagerProvider: () -> SmsManager = { defaultSmsManager(context) },
 ) : SmsGateway {
+    override fun smsMode(): SmsMode = PlatformFallbackPolicy.smsMode(hasSmsPermission())
+
     override fun send(
         phoneNumber: String,
         message: String,

@@ -18,6 +18,7 @@ import dev.sumukh.simplephone.core.EngineGateway
 import dev.sumukh.simplephone.core.HealthEventRepository
 import dev.sumukh.simplephone.core.LocationGateway
 import dev.sumukh.simplephone.core.NotificationAlertSender
+import dev.sumukh.simplephone.core.SentMessageRepository
 import dev.sumukh.simplephone.core.SettingsRepository
 import dev.sumukh.simplephone.core.SmsAlertSender
 import dev.sumukh.simplephone.core.SmsGateway
@@ -36,6 +37,7 @@ import dev.sumukh.simplephone.data.repository.AllowedAppRepositoryImpl
 import dev.sumukh.simplephone.data.repository.CheckInRepositoryImpl
 import dev.sumukh.simplephone.data.repository.ContactRepositoryImpl
 import dev.sumukh.simplephone.data.repository.HealthEventRepositoryImpl
+import dev.sumukh.simplephone.data.repository.SentMessageRepositoryImpl
 import dev.sumukh.simplephone.data.repository.SettingsRepositoryImpl
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -71,6 +73,7 @@ class AppContainer(
     val checkInRepository: CheckInRepository = CheckInRepositoryImpl(localStore)
     val alertRepository: AlertRepository = AlertRepositoryImpl(localStore)
     val healthEventRepository: HealthEventRepository = HealthEventRepositoryImpl(localStore)
+    val sentMessageRepository: SentMessageRepository = SentMessageRepositoryImpl(localStore)
 
     val engineGateway: EngineGateway = HourlyManagerAdapter(HourlyManager.get(appContext))
     val callGateway: CallGateway = AndroidCallGateway(appContext)

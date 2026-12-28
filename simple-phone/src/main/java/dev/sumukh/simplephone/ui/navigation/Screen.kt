@@ -8,6 +8,8 @@ sealed interface Screen {
 
     data object Messages : Screen
 
+    data object ComposeMessage : Screen
+
     data object Emergency : Screen
 
     data object Sos : Screen
@@ -57,6 +59,7 @@ data class FlatNavigator(
                 Screen.CaregiverTestSos,
                 Screen.StopCheckIn,
                 -> Screen.Caregiver
+                Screen.ComposeMessage -> Screen.Messages
                 else -> Screen.Home
             }
     }

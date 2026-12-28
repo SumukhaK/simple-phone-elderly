@@ -28,6 +28,10 @@ import dev.sumukh.simplephone.ui.contacts.ContactsViewModel
 import dev.sumukh.simplephone.ui.health.HealthDetailsScreen
 import dev.sumukh.simplephone.ui.home.HomeScreen
 import dev.sumukh.simplephone.ui.home.HomeViewModel
+import dev.sumukh.simplephone.ui.messages.ComposeMessageScreen
+import dev.sumukh.simplephone.ui.messages.MessagesIntent
+import dev.sumukh.simplephone.ui.messages.MessagesScreen
+import dev.sumukh.simplephone.ui.messages.MessagesViewModel
 import dev.sumukh.simplephone.ui.theme.SimplePhoneDimens
 
 @Composable
@@ -39,6 +43,8 @@ fun SimplePhoneNavHost(container: AppContainer) {
     val homeState by homeViewModel.uiState.collectAsStateWithLifecycle()
     val contactsViewModel: ContactsViewModel = viewModel(factory = ContactsViewModel.factory(container))
     val contactsState by contactsViewModel.uiState.collectAsStateWithLifecycle()
+    val messagesViewModel: MessagesViewModel = viewModel(factory = MessagesViewModel.factory(container))
+    val messagesState by messagesViewModel.uiState.collectAsStateWithLifecycle()
     BackHandler {
         val next = navigator.back()
         if (next != null) {
@@ -66,6 +72,22 @@ fun SimplePhoneNavHost(container: AppContainer) {
                 onIntent = contactsViewModel::onIntent,
                 onBack = { navigator.back()?.let { navigator = it } },
             )
+        Screen.Messages ->
+            MessagesScreen(
+                uiState = messagesState,
+                onBack = { navigator.back()?.let { navigator = it } },
+                onNewMessage = { navigator = navigator.navigateTo(Screen.ComposeMessage) },
+                onOpenConversation = { contact ->
+                    messagesViewModel.onIntent(MessagesIntent.SelectRecipient(contact))
+                    navigator = navigator.navigateTo(Screen.ComposeMessage)
+                },
+            )
+        Screen.ComposeMessage ->
+            ComposeMessageScreen(
+                uiState = messagesState,
+                onIntent = messagesViewModel::onIntent,
+                onBack = { navigator.back()?.let { navigator = it } },
+            )
         else ->
             PlaceholderScreen(
                 titleRes = current.titleRes(),
@@ -82,6 +104,7 @@ private val screenTitles: Map<Screen, Int> =
         Screen.Home to R.string.home_placeholder,
         Screen.CallFamily to R.string.screen_call_family,
         Screen.Messages to R.string.screen_messages,
+        Screen.ComposeMessage to R.string.new_message,
         Screen.Emergency to R.string.screen_emergency,
         Screen.Sos to R.string.screen_sos,
         Screen.CheckIn to R.string.screen_check_in,

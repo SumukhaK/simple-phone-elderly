@@ -57,6 +57,8 @@ interface SmsGateway {
         phoneNumber: String,
         message: String,
     ): PlatformActionResult
+
+    fun smsMode(): SmsMode
 }
 
 /** Reads device contacts when permission is granted; manual entry is always available. */

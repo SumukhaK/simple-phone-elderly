@@ -15,6 +15,7 @@ import dev.sumukh.simplephone.core.CheckInSource
 import dev.sumukh.simplephone.core.Contact
 import dev.sumukh.simplephone.core.HealthEvent
 import dev.sumukh.simplephone.core.ProtectionState
+import dev.sumukh.simplephone.core.SentMessage
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
@@ -67,6 +68,7 @@ class LocalStoreTest {
             assertEquals(emptyList<CheckInRecord>(), store.checkIns.first())
             assertEquals(emptyList<AlertEvent>(), store.alertEvents.first())
             assertEquals(emptyList<HealthEvent>(), store.healthEvents.first())
+            assertEquals(emptyList<SentMessage>(), store.sentMessages.first())
         }
 
     @Test
@@ -132,6 +134,25 @@ class LocalStoreTest {
                 )
             store.updateHealthEvents { events }
             assertEquals(events, store.healthEvents.first())
+        }
+
+    @Test
+    fun sentMessagesRoundTrip() =
+        runBlocking {
+            val messages =
+                listOf(
+                    SentMessage(
+                        id = 1L,
+                        at = 100L,
+                        contactId = "1",
+                        contactName = "Meera",
+                        phoneNumber = "+919800000000",
+                        body = "Are you okay?",
+                        deliveredDirectly = true,
+                    ),
+                )
+            store.updateSentMessages { messages }
+            assertEquals(messages, store.sentMessages.first())
         }
 
     @Test

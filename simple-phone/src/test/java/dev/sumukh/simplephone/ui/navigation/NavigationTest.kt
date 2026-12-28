@@ -53,6 +53,11 @@ class NavigationTest {
     }
 
     @Test
+    fun backFromComposeReturnsMessages() {
+        assertEquals(Screen.Messages, FlatNavigator(Screen.ComposeMessage).back()?.current)
+    }
+
+    @Test
     fun navigateToReplacesCurrentScreen() {
         val navigator = FlatNavigator().navigateTo(Screen.CallFamily).navigateTo(Screen.Messages)
         assertEquals(Screen.Messages, navigator.current)
