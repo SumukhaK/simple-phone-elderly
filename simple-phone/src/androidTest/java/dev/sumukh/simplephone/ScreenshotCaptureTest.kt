@@ -3,9 +3,12 @@ package dev.sumukh.simplephone
 import android.content.ContentValues
 import android.graphics.Bitmap
 import android.os.Environment
+import android.os.SystemClock
 import android.provider.MediaStore
 import android.util.Log
+import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.junit4.createComposeRule
+import androidx.compose.ui.test.onNodeWithText
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
 import dev.sumukh.simplephone.core.AppPermission
@@ -73,7 +76,7 @@ class ScreenshotCaptureTest {
                 HomeScreen(uiState = homeState(), onIntent = {}, onNavigate = {})
             }
         }
-        capture("01-home-screen")
+        capture("01-home-screen", "Call Family")
     }
 
     @Test
@@ -87,7 +90,7 @@ class ScreenshotCaptureTest {
                 )
             }
         }
-        capture("02-call-family")
+        capture("02-call-family", "Meera")
     }
 
     @Test
@@ -106,7 +109,7 @@ class ScreenshotCaptureTest {
                 )
             }
         }
-        capture("03-sos-countdown")
+        capture("03-sos-countdown", "CANCEL")
     }
 
     @Test
@@ -121,11 +124,17 @@ class ScreenshotCaptureTest {
                 )
             }
         }
-        capture("04-caregiver-dashboard")
+        capture("04-caregiver-dashboard", "Permissions")
     }
 
-    private fun capture(name: String) {
+    private fun capture(
+        name: String,
+        readyText: String,
+    ) {
+        composeRule.onNodeWithText(readyText).assertIsDisplayed()
         composeRule.waitForIdle()
+        InstrumentationRegistry.getInstrumentation().waitForIdleSync()
+        SystemClock.sleep(500)
         val bitmap =
             InstrumentationRegistry.getInstrumentation().uiAutomation.takeScreenshot()
                 ?: error("Screenshot $name was null")
