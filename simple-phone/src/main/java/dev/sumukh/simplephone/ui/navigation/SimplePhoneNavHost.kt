@@ -38,6 +38,9 @@ import dev.sumukh.simplephone.ui.messages.MessagesIntent
 import dev.sumukh.simplephone.ui.messages.MessagesScreen
 import dev.sumukh.simplephone.ui.messages.MessagesUiState
 import dev.sumukh.simplephone.ui.messages.MessagesViewModel
+import dev.sumukh.simplephone.ui.sos.SosScreen
+import dev.sumukh.simplephone.ui.sos.SosUiState
+import dev.sumukh.simplephone.ui.sos.SosViewModel
 import dev.sumukh.simplephone.ui.theme.SimplePhoneDimens
 
 private data class ScreenHost(
@@ -49,6 +52,8 @@ private data class ScreenHost(
     val messagesViewModel: MessagesViewModel,
     val emergencyState: EmergencyUiState,
     val emergencyViewModel: EmergencyViewModel,
+    val sosState: SosUiState,
+    val sosViewModel: SosViewModel,
     val onNavigate: (Screen) -> Unit,
     val onBack: () -> Unit,
 )
@@ -66,6 +71,8 @@ fun SimplePhoneNavHost(container: AppContainer) {
     val messagesState by messagesViewModel.uiState.collectAsStateWithLifecycle()
     val emergencyViewModel: EmergencyViewModel = viewModel(factory = EmergencyViewModel.factory(container))
     val emergencyState by emergencyViewModel.uiState.collectAsStateWithLifecycle()
+    val sosViewModel: SosViewModel = viewModel(factory = SosViewModel.factory(container))
+    val sosState by sosViewModel.uiState.collectAsStateWithLifecycle()
     BackHandler {
         val next = navigator.back()
         if (next != null) {
@@ -84,6 +91,8 @@ fun SimplePhoneNavHost(container: AppContainer) {
             messagesViewModel = messagesViewModel,
             emergencyState = emergencyState,
             emergencyViewModel = emergencyViewModel,
+            sosState = sosState,
+            sosViewModel = sosViewModel,
             onNavigate = { screen -> navigator = navigator.navigateTo(screen) },
             onBack = { navigator.back()?.let { navigator = it } },
         )
@@ -134,6 +143,12 @@ private fun ScreenContent(
             EmergencyScreen(
                 uiState = host.emergencyState,
                 onIntent = host.emergencyViewModel::onIntent,
+                onBack = host.onBack,
+            )
+        Screen.Sos ->
+            SosScreen(
+                uiState = host.sosState,
+                onIntent = host.sosViewModel::onIntent,
                 onBack = host.onBack,
             )
         else -> PlaceholderScreen(titleRes = screen.titleRes(), onBack = host.onBack)

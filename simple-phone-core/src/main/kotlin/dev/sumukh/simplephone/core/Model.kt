@@ -119,6 +119,25 @@ sealed interface SosState {
     ) : SosState
 }
 
+/** Persisted SOS phase for process-death resume. */
+@Serializable
+enum class SosPhase {
+    COUNTDOWN,
+    DISPATCHING,
+    COMPLETED,
+    CANCELLED,
+    FAILED,
+}
+
+/** Persisted SOS session used to resume after process death. */
+@Serializable
+data class SosSession(
+    val startedAt: Long,
+    val phase: SosPhase,
+    val secondsRemaining: Int = 0,
+    val testMode: Boolean = false,
+)
+
 /** Kinds of caregiver alerts. */
 @Serializable
 enum class AlertKind {

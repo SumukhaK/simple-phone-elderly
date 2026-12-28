@@ -16,6 +16,8 @@ import dev.sumukh.simplephone.core.Contact
 import dev.sumukh.simplephone.core.HealthEvent
 import dev.sumukh.simplephone.core.ProtectionState
 import dev.sumukh.simplephone.core.SentMessage
+import dev.sumukh.simplephone.core.SosPhase
+import dev.sumukh.simplephone.core.SosSession
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
@@ -69,6 +71,7 @@ class LocalStoreTest {
             assertEquals(emptyList<AlertEvent>(), store.alertEvents.first())
             assertEquals(emptyList<HealthEvent>(), store.healthEvents.first())
             assertEquals(emptyList<SentMessage>(), store.sentMessages.first())
+            assertEquals(null, store.sosSession.first())
         }
 
     @Test
@@ -153,6 +156,16 @@ class LocalStoreTest {
                 )
             store.updateSentMessages { messages }
             assertEquals(messages, store.sentMessages.first())
+        }
+
+    @Test
+    fun sosSessionRoundTripAndClear() =
+        runBlocking {
+            val session = SosSession(startedAt = 100L, phase = SosPhase.COUNTDOWN, secondsRemaining = 3, testMode = true)
+            store.setSosSession(session)
+            assertEquals(session, store.sosSession.first())
+            store.setSosSession(null)
+            assertEquals(null, store.sosSession.first())
         }
 
     @Test
