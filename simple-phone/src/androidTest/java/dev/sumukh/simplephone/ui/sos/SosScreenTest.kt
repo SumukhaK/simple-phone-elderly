@@ -5,6 +5,7 @@ import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.test.assertHeightIsAtLeast
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.junit4.createComposeRule
+import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.unit.Density
@@ -45,7 +46,8 @@ class SosScreenTest {
                 SosScreen(uiState = state(), onIntent = {}, onBack = {})
             }
         }
-        composeRule.onNodeWithText("SOS").assertIsDisplayed()
+        composeRule.onAllNodesWithText("SOS")[0].assertIsDisplayed()
+        composeRule.onAllNodesWithText("SOS")[1].assertIsDisplayed()
         composeRule.onNodeWithText("Test SOS").assertIsDisplayed()
     }
 
