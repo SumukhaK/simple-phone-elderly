@@ -43,6 +43,13 @@ interface SosSessionRepository {
     suspend fun set(session: SosSession?)
 }
 
+/** Persisted setup wizard progress for process-death resume. */
+interface SetupStateRepository {
+    val state: Flow<SetupState?>
+
+    suspend fun set(state: SetupState?)
+}
+
 /** Caregiver-approved apps. */
 interface AllowedAppRepository {
     val allowedApps: Flow<List<AllowedApp>>

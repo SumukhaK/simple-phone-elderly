@@ -14,6 +14,8 @@ import dev.sumukh.simplephone.core.Contact
 import dev.sumukh.simplephone.core.HealthEvent
 import dev.sumukh.simplephone.core.ProtectionState
 import dev.sumukh.simplephone.core.SentMessage
+import dev.sumukh.simplephone.core.SetupState
+import dev.sumukh.simplephone.core.SetupStep
 import dev.sumukh.simplephone.core.SosPhase
 import dev.sumukh.simplephone.core.SosSession
 import dev.sumukh.simplephone.data.local.LocalStore
@@ -155,6 +157,18 @@ class RepositoryTest {
             assertEquals(session, repository.session.first())
             repository.set(null)
             assertNull(repository.session.first())
+        }
+
+    @Test
+    fun setupStateRepositorySetsAndClears() =
+        runBlocking {
+            val repository = SetupStateRepositoryImpl(localStore)
+            assertNull(repository.state.first())
+            val state = SetupState(step = SetupStep.APPS)
+            repository.set(state)
+            assertEquals(state, repository.state.first())
+            repository.set(null)
+            assertNull(repository.state.first())
         }
 
     @Test

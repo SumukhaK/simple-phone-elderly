@@ -96,6 +96,13 @@ interface PermissionGateway {
     fun openSettings(permission: AppPermission)
 }
 
+/** Checks and requests the default home role. */
+interface RoleGateway {
+    fun isDefaultHome(): Boolean
+
+    fun requestDefaultHome()
+}
+
 /** Sends caregiver alerts as notifications. */
 interface NotificationAlertSender {
     fun send(

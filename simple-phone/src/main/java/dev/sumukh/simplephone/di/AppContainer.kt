@@ -19,8 +19,10 @@ import dev.sumukh.simplephone.core.HealthEventRepository
 import dev.sumukh.simplephone.core.LocationGateway
 import dev.sumukh.simplephone.core.NotificationAlertSender
 import dev.sumukh.simplephone.core.PermissionGateway
+import dev.sumukh.simplephone.core.RoleGateway
 import dev.sumukh.simplephone.core.SentMessageRepository
 import dev.sumukh.simplephone.core.SettingsRepository
+import dev.sumukh.simplephone.core.SetupStateRepository
 import dev.sumukh.simplephone.core.SmsAlertSender
 import dev.sumukh.simplephone.core.SmsGateway
 import dev.sumukh.simplephone.core.SosSessionRepository
@@ -32,6 +34,7 @@ import dev.sumukh.simplephone.data.platform.AndroidContactsGateway
 import dev.sumukh.simplephone.data.platform.AndroidLocationGateway
 import dev.sumukh.simplephone.data.platform.AndroidNotificationAlertSender
 import dev.sumukh.simplephone.data.platform.AndroidPermissionGateway
+import dev.sumukh.simplephone.data.platform.AndroidRoleGateway
 import dev.sumukh.simplephone.data.platform.AndroidSmsAlertSender
 import dev.sumukh.simplephone.data.platform.AndroidSmsGateway
 import dev.sumukh.simplephone.data.platform.HourlyManagerAdapter
@@ -42,6 +45,7 @@ import dev.sumukh.simplephone.data.repository.ContactRepositoryImpl
 import dev.sumukh.simplephone.data.repository.HealthEventRepositoryImpl
 import dev.sumukh.simplephone.data.repository.SentMessageRepositoryImpl
 import dev.sumukh.simplephone.data.repository.SettingsRepositoryImpl
+import dev.sumukh.simplephone.data.repository.SetupStateRepositoryImpl
 import dev.sumukh.simplephone.data.repository.SosSessionRepositoryImpl
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -79,6 +83,7 @@ class AppContainer(
     val healthEventRepository: HealthEventRepository = HealthEventRepositoryImpl(localStore)
     val sentMessageRepository: SentMessageRepository = SentMessageRepositoryImpl(localStore)
     val sosSessionRepository: SosSessionRepository = SosSessionRepositoryImpl(localStore)
+    val setupStateRepository: SetupStateRepository = SetupStateRepositoryImpl(localStore)
 
     val engineGateway: EngineGateway = HourlyManagerAdapter(HourlyManager.get(appContext))
     val callGateway: CallGateway = AndroidCallGateway(appContext)
@@ -89,4 +94,5 @@ class AppContainer(
     val notificationAlertSender: NotificationAlertSender = AndroidNotificationAlertSender(appContext)
     val smsAlertSender: SmsAlertSender = AndroidSmsAlertSender(appContext)
     val permissionGateway: PermissionGateway = AndroidPermissionGateway(appContext)
+    val roleGateway: RoleGateway = AndroidRoleGateway(appContext)
 }

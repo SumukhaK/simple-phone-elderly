@@ -50,6 +50,9 @@ import dev.sumukh.simplephone.ui.messages.MessagesIntent
 import dev.sumukh.simplephone.ui.messages.MessagesScreen
 import dev.sumukh.simplephone.ui.messages.MessagesUiState
 import dev.sumukh.simplephone.ui.messages.MessagesViewModel
+import dev.sumukh.simplephone.ui.setup.SetupScreen
+import dev.sumukh.simplephone.ui.setup.SetupUiState
+import dev.sumukh.simplephone.ui.setup.SetupViewModel
 import dev.sumukh.simplephone.ui.sos.SosScreen
 import dev.sumukh.simplephone.ui.sos.SosUiState
 import dev.sumukh.simplephone.ui.sos.SosViewModel
@@ -72,6 +75,8 @@ private data class ScreenHost(
     val appsViewModel: AppsViewModel,
     val caregiverState: CaregiverUiState,
     val caregiverViewModel: CaregiverViewModel,
+    val setupState: SetupUiState,
+    val setupViewModel: SetupViewModel,
     val onNavigate: (Screen) -> Unit,
     val onBack: () -> Unit,
 )
@@ -97,6 +102,8 @@ fun SimplePhoneNavHost(container: AppContainer) {
     val appsState by appsViewModel.uiState.collectAsStateWithLifecycle()
     val caregiverViewModel: CaregiverViewModel = viewModel(factory = CaregiverViewModel.factory(container))
     val caregiverState by caregiverViewModel.uiState.collectAsStateWithLifecycle()
+    val setupViewModel: SetupViewModel = viewModel(factory = SetupViewModel.factory(container))
+    val setupState by setupViewModel.uiState.collectAsStateWithLifecycle()
     BackHandler {
         val next = navigator.back()
         if (next != null) {
@@ -123,6 +130,8 @@ fun SimplePhoneNavHost(container: AppContainer) {
             appsViewModel = appsViewModel,
             caregiverState = caregiverState,
             caregiverViewModel = caregiverViewModel,
+            setupState = setupState,
+            setupViewModel = setupViewModel,
             onNavigate = { screen -> navigator = navigator.navigateTo(screen) },
             onBack = { navigator.back()?.let { navigator = it } },
         )
@@ -142,6 +151,7 @@ private fun ScreenContent(
         Screen.CaregiverAlerts,
         Screen.CaregiverTestSos,
         Screen.StopCheckIn,
+        Screen.Setup,
         -> CaregiverScreenContent(screen = screen, host = host)
         else -> PrimaryScreenContent(screen = screen, host = host)
     }
@@ -270,6 +280,12 @@ private fun CaregiverScreenContent(
                 uiState = host.sosState,
                 onIntent = host.sosViewModel::onIntent,
                 onBack = host.onBack,
+            )
+        Screen.Setup ->
+            SetupScreen(
+                uiState = host.setupState,
+                onIntent = host.setupViewModel::onIntent,
+                onDone = { host.onNavigate(Screen.Home) },
             )
         else -> PlaceholderScreen(titleRes = screen.titleRes(), onBack = host.onBack)
     }

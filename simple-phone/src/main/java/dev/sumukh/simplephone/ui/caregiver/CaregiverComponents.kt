@@ -139,6 +139,10 @@ internal fun CaregiverActionsSection(
         label = stringResource(R.string.screen_caregiver_test_sos),
         onClick = { onNavigate(Screen.CaregiverTestSos) },
     )
+    CaregiverNavButton(
+        label = stringResource(R.string.screen_setup),
+        onClick = { onNavigate(Screen.Setup) },
+    )
     OutlinedButton(
         onClick = onRequestStop,
         modifier =
