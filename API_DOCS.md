@@ -16,6 +16,7 @@ val manager = HourlyManager.get(context)
 | `start()` | `Unit` | Start the hourly check-in. Safe to call more than once |
 | `stop()` | `Unit` | Stop the foreground service and all wake sources |
 | `wakeNow(source: String = "manual")` | `Unit` | Run one wake step now |
+| `checkInNow(source: String = "manual")` | `Boolean` | Force a check-in now regardless of the duty gate; true when the observer accepted it |
 | `health()` | `Health` | Current reported health: PROTECTED, DEGRADED, UNKNOWN, UNSUPPORTED |
 | `reasons()` | `List<String>` | Reasons for the current health. Empty when PROTECTED |
 | `isForegroundServiceRunning()` | `Boolean` | True when the dataSync FGS is running |
@@ -38,6 +39,13 @@ val manager = HourlyManager.get(context)
 - `fgsLoopCheckin: Boolean` — whether the FGS loop does periodic check-ins.
 - `wake(context: Context, source: String, fromBoot: Boolean = false)` — observe,
   assess, plan, apply layers, report status, check in if due. Never throws.
+- `forceCheckIn(context: Context, source: String): Boolean` — force a check-in
+  now regardless of the duty gate, updating `lastCheckinAt` on success. Never throws.
+
+### `object CheckInPolicy` (`dev.sumukh.hourly.core`)
+
+- `shouldCheckIn(lastCheckInAt: Long, now: Long, intervalMs: Long, toleranceMs: Long, statusChanged: Boolean): Boolean`
+  — pure due-check gate: never checked in, at `intervalMs - toleranceMs`, or when status changed.
 
 ### `class StateStore`
 

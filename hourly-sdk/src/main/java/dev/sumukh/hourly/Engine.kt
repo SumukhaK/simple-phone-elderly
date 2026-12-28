@@ -8,6 +8,7 @@ import android.content.Intent
 import android.os.Build
 import android.util.Log
 import dev.sumukh.hourly.core.AlarmMode
+import dev.sumukh.hourly.core.CheckInPolicy
 import dev.sumukh.hourly.core.Health
 import dev.sumukh.hourly.core.Layer
 import dev.sumukh.hourly.core.Plan
@@ -29,6 +30,28 @@ object Engine {
             runWake(app, source, fromBoot)
         } catch (t: Throwable) {
             Log.e(TAG, "wake failed: $source", t)
+        }
+    }
+
+    /** Force a check-in now regardless of the duty gate. Never throws. */
+    @Synchronized
+    fun forceCheckIn(
+        context: Context,
+        source: String,
+    ): Boolean {
+        val app = context.applicationContext
+        return try {
+            val store = StateStore.get(app)
+            store.ensureInitialized()
+            if (ObserverClient.checkin(store.installId, source)) {
+                store.lastCheckinAt = System.currentTimeMillis()
+                true
+            } else {
+                false
+            }
+        } catch (t: Throwable) {
+            Log.e(TAG, "force check-in failed: $source", t)
+            false
         }
     }
 
@@ -67,7 +90,7 @@ object Engine {
         val last = store.lastCheckinAt
         // Check in at once when the reported health changes (for example recovery after a stop),
         // so the outside observer sees the recovery at the real wake time.
-        val due = last == 0L || now - last >= duty.intervalMs - duty.toleranceMs || statusChanged
+        val due = CheckInPolicy.shouldCheckIn(last, now, duty.intervalMs, duty.toleranceMs, statusChanged)
         if (due) {
             if (ObserverClient.checkin(store.installId, source)) {
                 store.lastCheckinAt = System.currentTimeMillis()
