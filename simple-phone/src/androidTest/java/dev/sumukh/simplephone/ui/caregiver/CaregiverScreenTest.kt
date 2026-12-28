@@ -206,7 +206,7 @@ class CaregiverScreenTest {
             }
         }
         composeRule.onNodeWithText("Permissions").assertExists()
-        composeRule.onNodeWithText("Contacts").assertExists()
+        composeRule.onNodeWithTag("caregiver_nav_Contacts").assertExists()
         composeRule.onNodeWithText("Stop check-in").assertExists()
     }
 
@@ -217,7 +217,7 @@ class CaregiverScreenTest {
                 CaregiverHomeScreen(uiState = state(locked = false), onIntent = {}, onNavigate = {}, onBack = {})
             }
         }
-        composeRule.onNodeWithText("Contacts").assertHeightIsAtLeast(64.dp)
+        composeRule.onNodeWithTag("caregiver_nav_Contacts").assertHeightIsAtLeast(64.dp)
         composeRule.onNodeWithText("Stop check-in").assertHeightIsAtLeast(64.dp)
     }
 }
