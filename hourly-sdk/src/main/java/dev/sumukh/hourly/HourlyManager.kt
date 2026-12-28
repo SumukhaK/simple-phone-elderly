@@ -1,6 +1,8 @@
 package dev.sumukh.hourly
 
+import android.app.ActivityManager
 import android.content.Context
+import android.os.Build
 import dev.sumukh.hourly.core.Health
 
 /**
@@ -46,6 +48,17 @@ class HourlyManager private constructor(context: Context) {
     /** Remove a previously registered health listener. */
     fun removeHealthListener(listener: HealthListener) {
         HealthListeners.remove(listener)
+    }
+
+    /** True when the platform reports the last process start was a force-stop (API 35+). */
+    fun wasForceStopped(): Boolean {
+        if (Build.VERSION.SDK_INT < 35) return false
+        return try {
+            val activity = app.getSystemService(Context.ACTIVITY_SERVICE) as? ActivityManager
+            activity?.getHistoricalProcessStartReasons(0)?.firstOrNull()?.wasForceStopped() == true
+        } catch (t: Throwable) {
+            false
+        }
     }
 
     /** Current reported health: PROTECTED, DEGRADED, UNKNOWN or UNSUPPORTED. */

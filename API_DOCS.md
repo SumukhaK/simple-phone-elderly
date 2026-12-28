@@ -19,6 +19,7 @@ val manager = HourlyManager.get(context)
 | `checkInNow(source: String = "manual")` | `Boolean` | Force a check-in now regardless of the duty gate; true when the observer accepted it |
 | `addHealthListener(listener: HealthListener)` | `Unit` | Register a listener for health and check-in changes |
 | `removeHealthListener(listener: HealthListener)` | `Unit` | Remove a previously registered health listener |
+| `wasForceStopped()` | `Boolean` | True when the platform reports the last process start was a force-stop (API 35+); false below API 35 or on error |
 | `health()` | `Health` | Current reported health: PROTECTED, DEGRADED, UNKNOWN, UNSUPPORTED |
 | `reasons()` | `List<String>` | Reasons for the current health. Empty when PROTECTED |
 | `isForegroundServiceRunning()` | `Boolean` | True when the dataSync FGS is running |
@@ -53,6 +54,12 @@ val manager = HourlyManager.get(context)
 
 - `add(listener)`, `remove(listener)`, `clear()` — thread-safe registry.
 - `notifyChanged(health, reasons, lastCheckinAt, fgsRunning)` — notify all listeners.
+
+### `object BucketMapping` (`dev.sumukh.hourly.core`)
+
+- `fromValue(value: Int): Bucket` — maps 10 to `ACTIVE`, 20 to `WORKING_SET`,
+  30 to `FREQUENT`, 40 to `RARE`; 5 (`EXEMPTED`) and all other values map
+  conservatively to `RESTRICTED`.
 
 ### `object CheckInPolicy` (`dev.sumukh.hourly.core`)
 
