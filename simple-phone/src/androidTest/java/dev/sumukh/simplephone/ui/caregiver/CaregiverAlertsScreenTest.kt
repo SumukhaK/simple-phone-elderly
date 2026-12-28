@@ -4,6 +4,7 @@ import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performScrollTo
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import dev.sumukh.simplephone.ui.theme.SimplePhoneTheme
 import org.junit.Assert.assertEquals
@@ -43,7 +44,7 @@ class CaregiverAlertsScreenTest {
         composeRule.onNodeWithText("Send caregiver alerts by SMS").assertIsDisplayed()
         composeRule.onNodeWithText("Caregiver phone number").assertIsDisplayed()
         composeRule.onNodeWithText("Alert cooldown (minutes)").assertIsDisplayed()
-        composeRule.onNodeWithText("Test alert").assertIsDisplayed()
+        composeRule.onNodeWithText("Test alert").performScrollTo().assertIsDisplayed()
     }
 
     @Test
@@ -54,7 +55,7 @@ class CaregiverAlertsScreenTest {
                 CaregiverAlertsScreen(uiState = state(), onIntent = { intents.add(it) }, onBack = {})
             }
         }
-        composeRule.onNodeWithText("Test alert").performClick()
+        composeRule.onNodeWithText("Test alert").performScrollTo().performClick()
         assertEquals(CaregiverAlertsIntent.SendTestAlert, intents.single())
     }
 
@@ -66,7 +67,7 @@ class CaregiverAlertsScreenTest {
                 CaregiverAlertsScreen(uiState = state(), onIntent = { intents.add(it) }, onBack = {})
             }
         }
-        composeRule.onNodeWithText("Save").performClick()
+        composeRule.onNodeWithText("Save").performScrollTo().performClick()
         assertEquals(CaregiverAlertsIntent.Save, intents.single())
     }
 
@@ -77,7 +78,7 @@ class CaregiverAlertsScreenTest {
                 CaregiverAlertsScreen(uiState = state(testAlertStatus = TestAlertStatus.SENT), onIntent = {}, onBack = {})
             }
         }
-        composeRule.onNodeWithText("Test alert sent").assertIsDisplayed()
+        composeRule.onNodeWithText("Test alert sent").performScrollTo().assertIsDisplayed()
     }
 
     @Test
@@ -87,6 +88,6 @@ class CaregiverAlertsScreenTest {
                 CaregiverAlertsScreen(uiState = state(testAlertStatus = TestAlertStatus.FAILED), onIntent = {}, onBack = {})
             }
         }
-        composeRule.onNodeWithText("Test alert could not be delivered").assertIsDisplayed()
+        composeRule.onNodeWithText("Test alert could not be delivered").performScrollTo().assertIsDisplayed()
     }
 }
